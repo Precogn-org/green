@@ -12,7 +12,7 @@
 // message que s'il vient de https://structory.ai ET de la fenêtre de ce cadre.
 // Pas de backtick, d'antislash ni de ${ dans le HTML (piège Apps Script).
 //
-// Route serveur (D1) et règle d'appartenance (D2) confirmées ; démo greendemo sans billet (D3).
+// Route serveur (D1) et règle d'appartenance (D2) confirmées ; démo publique sans billet (D3).
 // Tant qu'elles ne sont pas confirmées, COMMUNICATOR_URL reste vide et le billet n'est pas demandé.
 // ================================================================
 
@@ -22,7 +22,8 @@ const API_URL = 'https://api.precogn.org';
 const TICKET_PATH = '/api/sheet/embed-ticket'; // À CONFIRMER (D1)
 // Adresse du Communicator : lue dans les propriétés du script (Paramètres du projet Apps Script), jamais dans le code.
 const COMMUNICATOR_URL = PropertiesService.getScriptProperties().getProperty('COMMUNICATOR_URL') || '';
-const DEMO_ORG_ID = 'greendemo'; // démo publique : lecture seule, données fictives, sans billet
+// Identifiant de la démo publique (lecture seule, données fictives, sans billet) : lu dans les propriétés du script, jamais en dur.
+const DEMO_ORG_ID = PropertiesService.getScriptProperties().getProperty('DEMO_ORG_ID') || '';
 
 // Appelé à l'ouverture du classeur : crée le menu de l'add-on.
 function onOpen(e) {
@@ -59,7 +60,7 @@ function onHomepage(e) {
 function communicatorUrlFor(orgId) {
   try {
     if (!COMMUNICATOR_URL) return { success: false, message: 'Communicator non configuré.' };
-    if (String(orgId) === DEMO_ORG_ID) {
+    if (DEMO_ORG_ID && String(orgId) === DEMO_ORG_ID) {
       return { success: true, url: COMMUNICATOR_URL + '?orgId=' + DEMO_ORG_ID + '&embed=1' };
     }
     const ticket = getTicket_(String(orgId));
