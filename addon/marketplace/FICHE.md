@@ -1,7 +1,8 @@
 # Fiche Google Workspace Marketplace — Green
 
-Brouillon. Rien n'est publié. Ouvert : captures et vidéo,
-et le texte de la confidentialité et des conditions (pages à créer par site-af).
+Brouillon. Rien n'est publié.
+Liens légaux : FR, confidentialité https://structory.ai/green/confidentialite et conditions https://structory.ai/green/conditions ; EN, privacy https://structory.ai/en/green/privacy et terms https://structory.ai/en/green/terms (pages en ligne, vérifiées le 10/12).
+Geste de larose75 (une seule ligne) : captures Sheets et test réel dans un classeur neuf.
 
 Ce que fait réellement l'add-on (vérifié dans `addon/Code.js`) : il ajoute un menu et un volet qui
 affiche la page du module Green. Il ne lit ni n'écrit aucune cellule, n'appelle aucun
