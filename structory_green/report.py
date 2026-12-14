@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from datetime import date
 from typing import Any
 
 from . import __version__
+from .exercice import libelle_exercice, valider_exercice_debut
 from .factors import FactorSet
 from .model import POSTES, SCENARIOS, compute, sensitivity
 
@@ -20,8 +22,10 @@ POSTE_LABELS = {
 DEFAULT_SHARE_VALUES = [0.0001, 0.001, 0.005, 0.02, 0.1, 1.0]
 
 
-def build_report(profile: dict[str, Any], factors: FactorSet) -> dict[str, Any]:
+def build_report(profile: dict[str, Any], factors: FactorSet, maintenant: date | None = None) -> dict[str, Any]:
     results = compute(profile, factors)
+    exercice = valider_exercice_debut(profile.get("exercice_debut"))
+    periode = libelle_exercice(exercice, maintenant)
     sens_values = (profile.get("sensibilite") or {}).get("org_share", DEFAULT_SHARE_VALUES)
     sens = sensitivity(profile, factors, "saas.org_share", sens_values)
 
@@ -39,6 +43,7 @@ def build_report(profile: dict[str, Any], factors: FactorSet) -> dict[str, Any]:
         "version_facteurs": factors.version,
         "organisation": profile.get("organisation", "(sans nom)"),
         "unite": "kgCO2e/an",
+        "periode": {"exercice_debut": exercice, "libelle": periode},
         "fourchette_evite_kgco2e": {s: results[s]["evite_kgco2e"]["total"] for s in SCENARIOS},
         "resultats": results,
         "sensibilite_org_share": sens,
@@ -75,6 +80,8 @@ def to_markdown(rep: dict[str, Any]) -> str:
              f"`{rep['version_facteurs']}` · méthode : METHODOLOGIE.md (V0.1)")
     L.append("")
     L.append("## Résultat")
+    L.append("")
+    L.append(f"Période des chiffres « par an » : {rep['periode']['libelle']} (réglage exercice_debut ; année civile par défaut).")
     L.append("")
     L.append("| CO2e évité par an | bas | central | haut |")
     L.append("|---|---:|---:|---:|")
