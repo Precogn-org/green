@@ -40,12 +40,27 @@ test('la démo publique charge le Communicator sans billet', () => {
   assert.match(r.url, /^https:\/\/script\.google\.com\/macros\/s\/AKfycb[^?]+\/exec\?orgId=greendemo&embed=1$/);
 });
 
-test('un espace réel demande un billet', () => {
+test('un espace réel : liste GET orgs?module=green, puis billet POST {orgId, module}', () => {
   const s = charger({ DEMO_ORG_ID: 'greendemo' }, { orgId: 'mon-espace' });
-  s.callApi_ = (m, p, b) => { assert.strictEqual(p, '/api/sheet/embed-ticket'); assert.strictEqual(JSON.stringify(b), '{"orgId":"mon-espace"}'); return { status: 200, data: { ticket: 'billet-test' } }; };
+  const appels = [];
+  s.callApi_ = (m, p, b) => {
+    appels.push([m, p, b === null ? null : JSON.stringify(b)]);
+    if (m === 'get') return { status: 200, data: { orgs: [{ orgId: 'autre' }, { orgId: 'mon-espace' }] } };
+    return { status: 200, data: { ticket: 'billet-test' } };
+  };
   const r = vm.runInContext('communicatorUrlFor()', s);
   assert.strictEqual(r.success, true);
   assert.match(r.url, /exec\?orgId=mon-espace&embed=1&ticket=billet-test$/);
+  assert.deepStrictEqual(appels[0], ['get', '/api/sheet/orgs?module=green', null]);
+  assert.deepStrictEqual(appels[1], ['post', '/api/sheet/embed-ticket', '{"orgId":"mon-espace","module":"green"}']);
+});
+
+test('un seul espace dans la liste : pris sans choix', () => {
+  const s = charger({}, {});
+  s.callApi_ = (m) => m === 'get'
+    ? { status: 200, data: { orgs: [{ orgId: 'seul' }] } }
+    : { status: 200, data: { ticket: 't' } };
+  assert.match(vm.runInContext('communicatorUrlFor()', s).url, /orgId=seul&/);
 });
 
 test('refus d’identité : message de reconnexion ; autre erreur : service indisponible', () => {

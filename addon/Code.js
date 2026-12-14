@@ -16,6 +16,8 @@
 
 const API_BASE = 'https://api.precogn.org';
 const TICKET_PATH = '/api/sheet/embed-ticket';
+// Module envoyé avec chaque demande de billet et de liste d'espaces (mesure de traction, comme JdB).
+const MODULE = 'green';
 // Adresse publique du Communicator unique (la même que le Navigator) : pas un secret, écrite ici.
 const COMMUNICATOR_URL = 'https://script.google.com/macros/s/AKfycbwCCLsBtsZ0kreKs9VKhVwD2E7in2w2Ov0NyCD-So7dJ9jVTgxdjUpLU6AHtwSGyFXUaQ/exec';
 // Identifiant de la démo publique (lecture seule, données fictives, sans billet) : lu dans les propriétés du script, jamais en dur.
@@ -75,25 +77,35 @@ function buildCommunicatorUrl(base, orgId, ticket) {
 
 /* ---------- fonctions appelées par la page (google.script.run) ---------- */
 
-// Espace de la feuille : celui du classeur, sinon la démo publique.
-function orgIdCourant_() {
-  return PropertiesService.getDocumentProperties().getProperty('orgId') || DEMO_ORG_ID;
+// Espace choisi pour cette feuille : celui qui est mémorisé dans le classeur, s'il fait partie
+// de la liste de l'utilisateur ; sinon le seul espace de la liste. Sinon, rien (à choisir).
+function orgIdCourant_(orgs) {
+  const memorise = PropertiesService.getDocumentProperties().getProperty('orgId');
+  if (memorise && orgs.indexOf(memorise) !== -1) return memorise;
+  return orgs.length === 1 ? orgs[0] : '';
 }
 
 // Adresse du Communicator de l'espace : billet neuf à chaque ouverture (60 s, usage unique).
+// Espaces : GET /api/sheet/orgs?module=green. Démo publique (DEMO_ORG_ID) : sans billet.
 // Retourne { success, url } ou { success: false, message }. Jamais le jeton de session dans l'URL.
 function communicatorUrlFor() {
   try {
-    const orgId = orgIdCourant_();
-    if (!orgId) return { success: false, message: 'Organisation Green non renseignée pour cette feuille.' };
-    if (DEMO_ORG_ID && orgId === DEMO_ORG_ID) {
-      return { success: true, url: COMMUNICATOR_URL + '?orgId=' + encodeURIComponent(orgId) + '&embed=1' };
+    if (DEMO_ORG_ID && !PropertiesService.getDocumentProperties().getProperty('orgId')) {
+      return { success: true, url: COMMUNICATOR_URL + '?orgId=' + encodeURIComponent(DEMO_ORG_ID) + '&embed=1' };
     }
-    const r = callApi_('post', TICKET_PATH, { orgId: orgId });
+    const liste = callApi_('get', '/api/sheet/orgs?module=' + encodeURIComponent(MODULE), null);
+    if (liste.status !== 200 || !liste.data) {
+      const refus = liste.status === 401 || liste.status === 403;
+      return { success: false, message: refus ? MSG_AUTH : MSG_INDISPO };
+    }
+    const orgs = (liste.data.orgs || []).map(function (o) { return typeof o === 'string' ? o : o.orgId; }).filter(Boolean);
+    const orgId = orgIdCourant_(orgs);
+    if (!orgId) return { success: false, message: 'Aucun espace Green à afficher : choisissez-en un.' };
+    const r = callApi_('post', TICKET_PATH, { orgId: orgId, module: MODULE });
     if (r.status !== 200 || !r.data || !r.data.ticket) {
       // Refus d'identité (401/403) : se reconnecter. Toute autre réponse : service indisponible.
-      const refus = r.status === 401 || r.status === 403;
-      return { success: false, message: refus ? MSG_AUTH : MSG_INDISPO };
+      const refus2 = r.status === 401 || r.status === 403;
+      return { success: false, message: refus2 ? MSG_AUTH : MSG_INDISPO };
     }
     return { success: true, url: buildCommunicatorUrl(COMMUNICATOR_URL, orgId, r.data.ticket) };
   } catch (err) {
