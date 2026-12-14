@@ -37,15 +37,23 @@ test('la démo publique charge le Communicator sans billet', () => {
   const s = charger({ DEMO_ORG_ID: 'greendemo' }, {});
   const r = vm.runInContext('communicatorUrlFor()', s);
   assert.strictEqual(r.success, true);
-  assert.match(r.url, /^https:\/\/script\.google\.com\/macros\/s\/AKfycb[^?]+\/exec\?orgId=greendemo&embed=1&compact=1&lang=fr$/);
+  assert.match(r.url, /^https:\/\/script\.google\.com\/macros\/s\/AKfycb[^?]+\/exec\?orgId=greendemo&embed=1$/);
 });
 
 test('un espace réel demande un billet', () => {
   const s = charger({ DEMO_ORG_ID: 'greendemo' }, { orgId: 'mon-espace' });
-  s.getTicket_ = () => 'billet-test';
+  s.callApi_ = (m, p, b) => { assert.strictEqual(p, '/api/sheet/embed-ticket'); assert.strictEqual(JSON.stringify(b), '{"orgId":"mon-espace"}'); return { status: 200, data: { ticket: 'billet-test' } }; };
   const r = vm.runInContext('communicatorUrlFor()', s);
   assert.strictEqual(r.success, true);
-  assert.match(r.url, /orgId=mon-espace&embed=1&compact=1&lang=fr&ticket=billet-test$/);
+  assert.match(r.url, /exec\?orgId=mon-espace&embed=1&ticket=billet-test$/);
+});
+
+test('refus d’identité : message de reconnexion ; autre erreur : service indisponible', () => {
+  const s = charger({}, { orgId: 'mon-espace' });
+  s.callApi_ = () => ({ status: 401, data: {} });
+  assert.match(vm.runInContext('communicatorUrlFor()', s).message, /Connexion requise/);
+  s.callApi_ = () => ({ status: 500, data: {} });
+  assert.match(vm.runInContext('communicatorUrlFor()', s).message, /ne répond pas/);
 });
 
 test('sans espace ni démo, le volet l’indique', () => {

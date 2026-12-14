@@ -4,24 +4,24 @@
 // Rôle :
 //   1. ajouter le menu « Green » dans le classeur ;
 //   2. ouvrir un volet plein qui affiche le Communicator unique de l'espace (même adresse
-//      que le Navigator), avec un billet à usage unique obtenu côté serveur pour un espace
-//      réel (jamais le jeton de session dans une URL).
+//      que le Navigator), avec un billet à usage unique (60 s) obtenu côté serveur avec le
+//      jeton d'identité Google pour un espace réel (jamais le jeton de session dans une URL).
 // Aucune logique de calcul ici : le calcul carbone reste dans le module Python.
 //
 // Le volet n'affiche pas l'iframe Green : le Communicator occupe toute la place à droite,
 // le classeur tient à gauche la place du Navigator (règle 0_PRECOGN §5.1).
-//
-// Route serveur (D1) et règle d'appartenance (D2) : à confirmer. Tant qu'elles ne le sont pas,
-// le billet n'est demandé que pour un espace réel ; la démo publique (D3) n'en demande pas.
+// Route et champs identiques à compta-copro-addon (POST /api/sheet/embed-ticket, {orgId}).
+// Démo publique (DEMO_ORG_ID) : Communicator sans billet.
 // ================================================================
 
-const API_URL = 'https://api.precogn.org';
-const TICKET_PATH = '/api/sheet/embed-ticket'; // À CONFIRMER (D1)
+const API_BASE = 'https://api.precogn.org';
+const TICKET_PATH = '/api/sheet/embed-ticket';
 // Adresse publique du Communicator unique (la même que le Navigator) : pas un secret, écrite ici.
 const COMMUNICATOR_URL = 'https://script.google.com/macros/s/AKfycbwCCLsBtsZ0kreKs9VKhVwD2E7in2w2Ov0NyCD-So7dJ9jVTgxdjUpLU6AHtwSGyFXUaQ/exec';
-const LANG = 'fr';
 // Identifiant de la démo publique (lecture seule, données fictives, sans billet) : lu dans les propriétés du script, jamais en dur.
 const DEMO_ORG_ID = PropertiesService.getScriptProperties().getProperty('DEMO_ORG_ID') || '';
+const MSG_AUTH = 'Connexion requise ou expirée. Reconnectez-vous depuis l\'accueil.';
+const MSG_INDISPO = 'Le service ne répond pas pour le moment. Réessayez dans un instant ; si cela continue, fermez puis rouvrez le panneau (Extensions > Green).';
 
 // Appelé à l'ouverture du classeur : crée le menu de l'add-on.
 function onOpen(e) {
@@ -51,44 +51,54 @@ function onHomepage(e) {
     .build();
 }
 
-// ── Appelé par la page du volet (google.script.run) ───────────────
+/* ---------- API (jeton d'identité Google) ---------- */
+function callApi_(method, path, body) {
+  const params = {
+    method: method,
+    muteHttpExceptions: true,
+    headers: { Authorization: 'Bearer ' + ScriptApp.getIdentityToken() }
+  };
+  if (body) {
+    params.contentType = 'application/json';
+    params.payload = JSON.stringify(body);
+  }
+  const resp = UrlFetchApp.fetch(API_BASE + path, params);
+  let data = {};
+  try { data = JSON.parse(resp.getContentText()); } catch (err) { /* corps non JSON */ }
+  return { status: resp.getResponseCode(), data: data };
+}
+
+// URL du Communicator : fonction pure (testée hors Apps Script).
+function buildCommunicatorUrl(base, orgId, ticket) {
+  return base + '?orgId=' + encodeURIComponent(orgId) + '&embed=1&ticket=' + encodeURIComponent(ticket);
+}
+
+/* ---------- fonctions appelées par la page (google.script.run) ---------- */
 
 // Espace de la feuille : celui du classeur, sinon la démo publique.
 function orgIdCourant_() {
   return PropertiesService.getDocumentProperties().getProperty('orgId') || DEMO_ORG_ID;
 }
 
-// Adresse du Communicator de l'espace. Billet neuf à chaque ouverture (60 s, usage unique),
-// sauf pour la démo publique. Retourne { success, url } ou { success: false, message }.
-// Jamais le jeton de session dans l'URL.
+// Adresse du Communicator de l'espace : billet neuf à chaque ouverture (60 s, usage unique).
+// Retourne { success, url } ou { success: false, message }. Jamais le jeton de session dans l'URL.
 function communicatorUrlFor() {
   try {
     const orgId = orgIdCourant_();
     if (!orgId) return { success: false, message: 'Organisation Green non renseignée pour cette feuille.' };
-    let url = COMMUNICATOR_URL + '?orgId=' + encodeURIComponent(orgId) + '&embed=1&compact=1&lang=' + LANG;
-    if (!(DEMO_ORG_ID && orgId === DEMO_ORG_ID)) {
-      url += '&ticket=' + encodeURIComponent(getTicket_(orgId));
+    if (DEMO_ORG_ID && orgId === DEMO_ORG_ID) {
+      return { success: true, url: COMMUNICATOR_URL + '?orgId=' + encodeURIComponent(orgId) + '&embed=1' };
     }
-    return { success: true, url: url };
+    const r = callApi_('post', TICKET_PATH, { orgId: orgId });
+    if (r.status !== 200 || !r.data || !r.data.ticket) {
+      // Refus d'identité (401/403) : se reconnecter. Toute autre réponse : service indisponible.
+      const refus = r.status === 401 || r.status === 403;
+      return { success: false, message: refus ? MSG_AUTH : MSG_INDISPO };
+    }
+    return { success: true, url: buildCommunicatorUrl(COMMUNICATOR_URL, orgId, r.data.ticket) };
   } catch (err) {
-    return { success: false, message: 'Impossible d’ouvrir le Communicator.' };
+    return { success: false, message: MSG_INDISPO };
   }
-}
-
-// Billet à usage unique, demandé au serveur avec le jeton d'identité Google.
-function getTicket_(orgId) {
-  const token = ScriptApp.getIdentityToken();
-  const resp = UrlFetchApp.fetch(API_URL + TICKET_PATH, {
-    method: 'post',
-    contentType: 'application/json',
-    headers: { Authorization: 'Bearer ' + token },
-    payload: JSON.stringify({ orgId: orgId }),
-    muteHttpExceptions: true
-  });
-  if (resp.getResponseCode() !== 200) throw new Error('ticket');
-  const data = JSON.parse(resp.getContentText());
-  if (!data.ticket) throw new Error('ticket');
-  return data.ticket;
 }
 
 // ── Page du volet ─────────────────────────────────────────────────
