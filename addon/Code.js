@@ -22,8 +22,28 @@ const MODULE = 'green';
 const COMMUNICATOR_URL = 'https://script.google.com/macros/s/AKfycbwCCLsBtsZ0kreKs9VKhVwD2E7in2w2Ov0NyCD-So7dJ9jVTgxdjUpLU6AHtwSGyFXUaQ/exec';
 // Identifiant de la démo publique (lecture seule, données fictives, sans billet) : lu dans les propriétés du script, jamais en dur.
 const DEMO_ORG_ID = PropertiesService.getScriptProperties().getProperty('DEMO_ORG_ID') || '';
-const MSG_AUTH = 'Connexion requise ou expirée. Reconnectez-vous depuis l\'accueil.';
-const MSG_INDISPO = 'Le service ne répond pas pour le moment. Réessayez dans un instant ; si cela continue, fermez puis rouvrez le panneau (Extensions > Green).';
+// Démo anglaise (greendemo_en) : pas encore créée ; tant que la propriété est vide, la démo FR sert.
+const DEMO_ORG_ID_EN = PropertiesService.getScriptProperties().getProperty('DEMO_ORG_ID_EN') || '';
+// Textes du volet : la langue suit celle du compte Google (comme JdB).
+const TEXTES = {
+  fr: {
+    auth: 'Connexion requise ou expirée. Reconnectez-vous depuis l\'accueil.',
+    indispo: 'Le service ne répond pas pour le moment. Réessayez dans un instant ; si cela continue, fermez puis rouvrez le panneau (Extensions > Green).',
+    aucunEspace: 'Aucun espace Green à afficher : choisissez-en un.',
+    sansEspace: 'Organisation Green non renseignée pour cette feuille.',
+    echec: 'Impossible d’ouvrir le Communicator.'
+  },
+  en: {
+    auth: 'Sign-in required or expired. Sign in again from the home page.',
+    indispo: 'The service is not responding right now. Try again in a moment; if it continues, close and reopen the panel (Extensions > Green).',
+    aucunEspace: 'No Green space to show: choose one.',
+    sansEspace: 'Green organisation not set for this sheet.',
+    echec: 'Could not open the Communicator.'
+  }
+};
+function langue_() {
+  return Session.getActiveUserLocale() === 'en' ? 'en' : 'fr';
+}
 
 // Appelé à l'ouverture du classeur : crée le menu de l'add-on.
 function onOpen(e) {
@@ -70,9 +90,9 @@ function callApi_(method, path, body) {
   return { status: resp.getResponseCode(), data: data };
 }
 
-// URL du Communicator : fonction pure (testée hors Apps Script).
-function buildCommunicatorUrl(base, orgId, ticket) {
-  return base + '?orgId=' + encodeURIComponent(orgId) + '&embed=1&ticket=' + encodeURIComponent(ticket);
+// URL du Communicator : fonction pure (testée hors Apps Script). Même forme que jdb-addon.
+function buildCommunicatorUrl(base, orgId, ticket, lang) {
+  return base + '?orgId=' + encodeURIComponent(orgId) + '&embed=1&ticket=' + encodeURIComponent(ticket) + (lang === 'en' ? '&lang=en' : '');
 }
 
 /* ---------- fonctions appelées par la page (google.script.run) ---------- */
@@ -89,27 +109,30 @@ function orgIdCourant_(orgs) {
 // Espaces : GET /api/sheet/orgs?module=green. Démo publique (DEMO_ORG_ID) : sans billet.
 // Retourne { success, url } ou { success: false, message }. Jamais le jeton de session dans l'URL.
 function communicatorUrlFor() {
+  const T = TEXTES[langue_()];
+  const lang = langue_();
   try {
-    if (DEMO_ORG_ID && !PropertiesService.getDocumentProperties().getProperty('orgId')) {
-      return { success: true, url: COMMUNICATOR_URL + '?orgId=' + encodeURIComponent(DEMO_ORG_ID) + '&embed=1' };
+    if (!PropertiesService.getDocumentProperties().getProperty('orgId')) {
+      const demo = (lang === 'en' && DEMO_ORG_ID_EN) ? DEMO_ORG_ID_EN : DEMO_ORG_ID;
+      if (demo) return { success: true, url: COMMUNICATOR_URL + '?orgId=' + encodeURIComponent(demo) + '&embed=1' + (lang === 'en' ? '&lang=en' : '') };
     }
     const liste = callApi_('get', '/api/sheet/orgs?module=' + encodeURIComponent(MODULE), null);
     if (liste.status !== 200 || !liste.data) {
       const refus = liste.status === 401 || liste.status === 403;
-      return { success: false, message: refus ? MSG_AUTH : MSG_INDISPO };
+      return { success: false, message: refus ? T.auth : T.indispo };
     }
     const orgs = (liste.data.orgs || []).map(function (o) { return typeof o === 'string' ? o : o.orgId; }).filter(Boolean);
     const orgId = orgIdCourant_(orgs);
-    if (!orgId) return { success: false, message: 'Aucun espace Green à afficher : choisissez-en un.' };
+    if (!orgId) return { success: false, message: T.aucunEspace };
     const r = callApi_('post', TICKET_PATH, { orgId: orgId, module: MODULE });
     if (r.status !== 200 || !r.data || !r.data.ticket) {
       // Refus d'identité (401/403) : se reconnecter. Toute autre réponse : service indisponible.
       const refus2 = r.status === 401 || r.status === 403;
-      return { success: false, message: refus2 ? MSG_AUTH : MSG_INDISPO };
+      return { success: false, message: refus2 ? T.auth : T.indispo };
     }
-    return { success: true, url: buildCommunicatorUrl(COMMUNICATOR_URL, orgId, r.data.ticket) };
+    return { success: true, url: buildCommunicatorUrl(COMMUNICATOR_URL, orgId, r.data.ticket, lang) };
   } catch (err) {
-    return { success: false, message: MSG_INDISPO };
+    return { success: false, message: T.echec };
   }
 }
 
