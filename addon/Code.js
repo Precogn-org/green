@@ -3,25 +3,23 @@
 //
 // Rôle :
 //   1. ajouter le menu « Green » dans le classeur ;
-//   2. ouvrir un volet qui affiche https://structory.ai/green-embed/ ;
-//   3. à la demande de la page, ouvrir le Communicator de l'espace choisi, avec un billet
-//      à usage unique obtenu côté serveur (jamais le jeton de session dans une URL).
+//   2. ouvrir un volet plein qui affiche le Communicator unique de l'espace (même adresse
+//      que le Navigator), avec un billet à usage unique obtenu côté serveur pour un espace
+//      réel (jamais le jeton de session dans une URL).
 // Aucune logique de calcul ici : le calcul carbone reste dans le module Python.
 //
-// Contrat de messages : repris de Suivre Mes Comptes (addon/Panneau.js). Le volet n'accepte un
-// message que s'il vient de https://structory.ai ET de la fenêtre de ce cadre.
-// Pas de backtick, d'antislash ni de ${ dans le HTML (piège Apps Script).
+// Le volet n'affiche pas l'iframe Green : le Communicator occupe toute la place à droite,
+// le classeur tient à gauche la place du Navigator (règle 0_PRECOGN §5.1).
 //
-// Route serveur (D1) et règle d'appartenance (D2) confirmées ; démo publique sans billet (D3).
-// Tant qu'elles ne sont pas confirmées, COMMUNICATOR_URL reste vide et le billet n'est pas demandé.
+// Route serveur (D1) et règle d'appartenance (D2) : à confirmer. Tant qu'elles ne le sont pas,
+// le billet n'est demandé que pour un espace réel ; la démo publique (D3) n'en demande pas.
 // ================================================================
 
-const GREEN_URL = 'https://structory.ai/green-embed/';
-const ORIGINE = 'https://structory.ai';
 const API_URL = 'https://api.precogn.org';
 const TICKET_PATH = '/api/sheet/embed-ticket'; // À CONFIRMER (D1)
-// Adresse du Communicator : lue dans les propriétés du script (Paramètres du projet Apps Script), jamais dans le code.
-const COMMUNICATOR_URL = PropertiesService.getScriptProperties().getProperty('COMMUNICATOR_URL') || '';
+// Adresse publique du Communicator unique (la même que le Navigator) : pas un secret, écrite ici.
+const COMMUNICATOR_URL = 'https://script.google.com/macros/s/AKfycbwCCLsBtsZ0kreKs9VKhVwD2E7in2w2Ov0NyCD-So7dJ9jVTgxdjUpLU6AHtwSGyFXUaQ/exec';
+const LANG = 'fr';
 // Identifiant de la démo publique (lecture seule, données fictives, sans billet) : lu dans les propriétés du script, jamais en dur.
 const DEMO_ORG_ID = PropertiesService.getScriptProperties().getProperty('DEMO_ORG_ID') || '';
 
@@ -55,17 +53,23 @@ function onHomepage(e) {
 
 // ── Appelé par la page du volet (google.script.run) ───────────────
 
-// Adresse du Communicator de l'espace : billet neuf à chaque ouverture (60 s, usage unique).
-// Retourne { success, url } ou { success: false, message }. Jamais le jeton de session.
-function communicatorUrlFor(orgId) {
+// Espace de la feuille : celui du classeur, sinon la démo publique.
+function orgIdCourant_() {
+  return PropertiesService.getDocumentProperties().getProperty('orgId') || DEMO_ORG_ID;
+}
+
+// Adresse du Communicator de l'espace. Billet neuf à chaque ouverture (60 s, usage unique),
+// sauf pour la démo publique. Retourne { success, url } ou { success: false, message }.
+// Jamais le jeton de session dans l'URL.
+function communicatorUrlFor() {
   try {
-    if (!COMMUNICATOR_URL) return { success: false, message: 'Communicator non configuré.' };
-    if (DEMO_ORG_ID && String(orgId) === DEMO_ORG_ID) {
-      return { success: true, url: COMMUNICATOR_URL + '?orgId=' + DEMO_ORG_ID + '&embed=1' };
+    const orgId = orgIdCourant_();
+    if (!orgId) return { success: false, message: 'Organisation Green non renseignée pour cette feuille.' };
+    let url = COMMUNICATOR_URL + '?orgId=' + encodeURIComponent(orgId) + '&embed=1&compact=1&lang=' + LANG;
+    if (!(DEMO_ORG_ID && orgId === DEMO_ORG_ID)) {
+      url += '&ticket=' + encodeURIComponent(getTicket_(orgId));
     }
-    const ticket = getTicket_(String(orgId));
-    return { success: true, url: COMMUNICATOR_URL + '?orgId=' + encodeURIComponent(String(orgId))
-      + '&embed=1&ticket=' + encodeURIComponent(ticket) };
+    return { success: true, url: url };
   } catch (err) {
     return { success: false, message: 'Impossible d’ouvrir le Communicator.' };
   }
@@ -89,38 +93,17 @@ function getTicket_(orgId) {
 
 // ── Page du volet ─────────────────────────────────────────────────
 
+// Un seul cadre plein volet : le Communicator, chargé dès l'ouverture.
 function panneauHtml_() {
-  const css = [
-    'html,body{height:100%;margin:0;font:13px Arial,sans-serif;background:#1c1917;color:#f5f5f4}',
-    '#top{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#1c1917;border-bottom:3px solid #f59e0b}',
-    '#marque{flex:1;font-size:15px;font-weight:700}',
-    '#aide{width:28px;height:28px;border-radius:14px;border:2px solid #f59e0b;background:transparent;color:#f59e0b;font-weight:700;cursor:pointer}',
-    '#msg{padding:0 12px;color:#fbbf24;white-space:pre-wrap}',
-    'iframe{border:0;width:100%;height:calc(100% - 54px);background:#1c1917}',
-    '#cadre{display:none}'
-  ].join('');
-  const js = [
-    'var S={vue:"org"};',
-    'function dire(m){document.getElementById("msg").textContent=m||"";}',
-    'function montrer(vue){S.vue=vue;document.getElementById("green").style.display=vue==="org"?"block":"none";',
-    ' document.getElementById("cadre").style.display=vue==="communicator"?"block":"none";}',
-    'function ouvrirCommunicator(id){dire("");google.script.run.withSuccessHandler(function(r){',
-    ' if(!r||!r.success){dire(r&&r.message?r.message:"Erreur");return;}',
-    ' document.getElementById("cadre").src=r.url;montrer("communicator");}).withFailureHandler(function(x){dire(String(x));}).communicatorUrlFor(id);}',
-    'window.addEventListener("message",function(ev){',
-    ' var d=ev.data;',
-    ' if(ev.origin!==ORIGINE||ev.source!==document.getElementById("green").contentWindow||!d||typeof d.type!=="string")return;',
-    ' if(d.type==="structory:ready"){dire("");}',
-    ' else if(d.type==="structory:auth-error"){dire(MSG_AUTH);}',
-    ' else if(d.type==="structory:open-communicator"&&d.orgId){ouvrirCommunicator(String(d.orgId));}',
-    ' else if(d.type==="structory:switch-org"){montrer("org");}',
-    '});'
-  ].join('\n');
-  const consts = 'var ORIGINE=' + JSON.stringify(ORIGINE) + ',MSG_AUTH=' + JSON.stringify('Connexion au module requise.') + ';';
+  const css = 'html,body{height:100%;margin:0;font:13px Arial,sans-serif;background:#1c1917;color:#f5f5f4}' +
+    '#msg{padding:12px;color:#fbbf24;white-space:pre-wrap}#msg:empty{display:none}' +
+    'iframe{border:0;width:100%;height:100%;background:#1c1917}';
+  const js = 'function dire(m){document.getElementById("msg").textContent=m||"";}' +
+    'google.script.run.withSuccessHandler(function(r){' +
+    ' if(!r||!r.success){dire(r&&r.message?r.message:"Erreur");return;}' +
+    ' document.getElementById("communicator").src=r.url;})' +
+    '.withFailureHandler(function(x){dire(String(x));}).communicatorUrlFor();';
   return '<!DOCTYPE html><html><head><base target="_top"><style>' + css + '</style></head><body>' +
-    '<div id="top"><div id="marque">Green</div></div>' +
-    '<p id="msg"></p>' +
-    '<iframe id="green" src="' + GREEN_URL + '" title="Green"></iframe>' +
-    '<iframe id="cadre" title="Communicator"></iframe>' +
-    '<script>' + consts + '\n' + js + '</script></body></html>';
+    '<p id="msg"></p><iframe id="communicator" title="Communicator"></iframe>' +
+    '<script>' + js + '</script></body></html>';
 }
