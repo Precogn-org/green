@@ -11,7 +11,7 @@
 // Le volet n'affiche pas l'iframe Green : le Communicator occupe toute la place à droite,
 // le classeur tient à gauche la place du Navigator (règle 0_PRECOGN §5.1).
 // Route et champs identiques à compta-copro-addon (POST /api/sheet/embed-ticket, {orgId}).
-// Démo publique (DEMO_ORG_ID) : Communicator sans billet.
+// Démo publique (registre central, variante de la langue) : Communicator sans billet.
 // ================================================================
 
 const API_BASE = 'https://api.precogn.org';
@@ -20,10 +20,6 @@ const TICKET_PATH = '/api/sheet/embed-ticket';
 const MODULE = 'green';
 // Adresse publique du Communicator unique (la même que le Navigator) : pas un secret, écrite ici.
 const COMMUNICATOR_URL = 'https://script.google.com/macros/s/AKfycbwCCLsBtsZ0kreKs9VKhVwD2E7in2w2Ov0NyCD-So7dJ9jVTgxdjUpLU6AHtwSGyFXUaQ/exec';
-// Identifiant de la démo publique (lecture seule, données fictives, sans billet) : lu dans les propriétés du script, jamais en dur.
-const DEMO_ORG_ID = PropertiesService.getScriptProperties().getProperty('DEMO_ORG_ID') || '';
-// Démo anglaise (greendemo_en) : pas encore créée ; tant que la propriété est vide, la démo FR sert.
-const DEMO_ORG_ID_EN = PropertiesService.getScriptProperties().getProperty('DEMO_ORG_ID_EN') || '';
 // Textes du volet : la langue suit celle du compte Google (comme JdB).
 const TEXTES = {
   fr: {
@@ -106,14 +102,29 @@ function orgIdCourant_(orgs) {
 }
 
 // Adresse du Communicator de l'espace : billet neuf à chaque ouverture (60 s, usage unique).
-// Espaces : GET /api/sheet/orgs?module=green. Démo publique (DEMO_ORG_ID) : sans billet.
+// Espaces : GET /api/sheet/orgs?module=green. Démo publique (registre central) : sans billet.
 // Retourne { success, url } ou { success: false, message }. Jamais le jeton de session dans l'URL.
+// Démo publique officielle de Green dans la langue demandée : variante du registre central
+// (GET /api/demo/orgs, comme navigator et jdb-addon). Pas de réglage manuel. Null si indisponible.
+function demoPourLangue_(lang) {
+  try {
+    const r = callApi_('get', '/api/demo/orgs', null);
+    if (r.status !== 200 || !r.data || !Array.isArray(r.data.orgs)) return null;
+    const org = r.data.orgs.filter(function (o) { return o && o.module === MODULE && o.statut === 'officielle'; })[0];
+    if (!org) return null;
+    const variante = (org.variantes || []).filter(function (v) { return v && v.langue === lang && v.statut === 'officielle'; })[0];
+    return variante ? variante.orgId : org.orgId;
+  } catch (err) {
+    return null;
+  }
+}
+
 function communicatorUrlFor() {
-  const T = TEXTES[langue_()];
   const lang = langue_();
+  const T = TEXTES[lang];
   try {
     if (!PropertiesService.getDocumentProperties().getProperty('orgId')) {
-      const demo = (lang === 'en' && DEMO_ORG_ID_EN) ? DEMO_ORG_ID_EN : DEMO_ORG_ID;
+      const demo = demoPourLangue_(lang);
       if (demo) return { success: true, url: COMMUNICATOR_URL + '?orgId=' + encodeURIComponent(demo) + '&embed=1' + (lang === 'en' ? '&lang=en' : '') };
     }
     const liste = callApi_('get', '/api/sheet/orgs?module=' + encodeURIComponent(MODULE), null);

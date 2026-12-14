@@ -1,16 +1,22 @@
 // Test hors Apps Script : charge Code.js avec des stubs des services Google, puis vérifie le volet.
-// Lancer : node --test addon/tests/
+// Lancer : node --test addon/tests/panneau.test.cjs
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-function charger(props, docProps, locale) {
+const REGISTRE = { success: true, orgs: [
+  { module: 'green', orgId: 'greendemo', statut: 'officielle', langue: 'fr', monnaie: 'EUR',
+    variantes: [{ langue: 'fr', orgId: 'greendemo', statut: 'officielle' }] },
+  { module: 'compta', orgId: 'comptademo', statut: 'officielle', variantes: [] }
+] };
+
+function charger(docProps, locale) {
   const code = fs.readFileSync(path.join(__dirname, '..', 'Code.js'), 'utf8');
   const sandbox = {
     PropertiesService: {
-      getScriptProperties: () => ({ getProperty: k => props[k] || null }),
+      getScriptProperties: () => ({ getProperty: () => null }),
       getDocumentProperties: () => ({ getProperty: k => docProps[k] || null })
     },
     ScriptApp: { getIdentityToken: () => 'jeton-test' },
@@ -24,7 +30,7 @@ function charger(props, docProps, locale) {
 }
 
 test('le volet ne contient qu’un cadre Communicator, sans iframe Green', () => {
-  const s = charger({ DEMO_ORG_ID: 'greendemo' }, {});
+  const s = charger({}, 'fr');
   const html = vm.runInContext('panneauHtml_()', s);
   const iframes = html.match(/<iframe[^>]*>/g) || [];
   assert.strictEqual(iframes.length, 1);
@@ -34,15 +40,37 @@ test('le volet ne contient qu’un cadre Communicator, sans iframe Green', () =>
   assert.doesNotMatch(html, /`|\$\{/);
 });
 
-test('la démo publique charge le Communicator sans billet', () => {
-  const s = charger({ DEMO_ORG_ID: 'greendemo' }, {});
+test('démo publique : variante du registre, sans billet, FR sans lang', () => {
+  const s = charger({}, 'fr');
+  s.callApi_ = (m, p) => (p === '/api/demo/orgs' ? { status: 200, data: REGISTRE } : assert.fail('pas de billet pour la démo'));
   const r = vm.runInContext('communicatorUrlFor()', s);
   assert.strictEqual(r.success, true);
   assert.match(r.url, /^https:\/\/script\.google\.com\/macros\/s\/AKfycb[^?]+\/exec\?orgId=greendemo&embed=1$/);
 });
 
+test('démo en anglais : variante EN du registre, lang=en', () => {
+  const reg = { success: true, orgs: [{ module: 'green', orgId: 'greendemo', statut: 'officielle', langue: 'fr',
+    variantes: [{ langue: 'fr', orgId: 'greendemo', statut: 'officielle' }, { langue: 'en', orgId: 'greendemo_en', statut: 'officielle' }] }] };
+  const s = charger({}, 'en');
+  s.callApi_ = () => ({ status: 200, data: reg });
+  assert.match(vm.runInContext('communicatorUrlFor()', s).url, /orgId=greendemo_en&embed=1&lang=en$/);
+});
+
+test('démo en anglais sans variante EN : la démo officielle, lang=en', () => {
+  const s = charger({}, 'en');
+  s.callApi_ = () => ({ status: 200, data: REGISTRE });
+  assert.match(vm.runInContext('communicatorUrlFor()', s).url, /orgId=greendemo&embed=1&lang=en$/);
+});
+
+test('registre indisponible : pas de démo, message', () => {
+  const s = charger({}, 'fr');
+  s.callApi_ = () => ({ status: 500, data: {} });
+  const r = vm.runInContext('communicatorUrlFor()', s);
+  assert.strictEqual(r.success, false);
+});
+
 test('un espace réel : liste GET orgs?module=green, puis billet POST {orgId, module}', () => {
-  const s = charger({ DEMO_ORG_ID: 'greendemo' }, { orgId: 'mon-espace' });
+  const s = charger({ orgId: 'mon-espace' }, 'fr');
   const appels = [];
   s.callApi_ = (m, p, b) => {
     appels.push([m, p, b === null ? null : JSON.stringify(b)]);
@@ -57,7 +85,7 @@ test('un espace réel : liste GET orgs?module=green, puis billet POST {orgId, mo
 });
 
 test('un seul espace dans la liste : pris sans choix', () => {
-  const s = charger({}, {});
+  const s = charger({}, 'fr');
   s.callApi_ = (m) => m === 'get'
     ? { status: 200, data: { orgs: [{ orgId: 'seul' }] } }
     : { status: 200, data: { ticket: 't' } };
@@ -65,34 +93,21 @@ test('un seul espace dans la liste : pris sans choix', () => {
 });
 
 test('refus d’identité : message de reconnexion ; autre erreur : service indisponible', () => {
-  const s = charger({}, { orgId: 'mon-espace' });
+  const s = charger({ orgId: 'mon-espace' }, 'fr');
   s.callApi_ = () => ({ status: 401, data: {} });
   assert.match(vm.runInContext('communicatorUrlFor()', s).message, /Connexion requise/);
   s.callApi_ = () => ({ status: 500, data: {} });
   assert.match(vm.runInContext('communicatorUrlFor()', s).message, /ne répond pas/);
 });
 
-test('sans espace ni démo, le volet l’indique', () => {
-  const s = charger({}, {});
-  const r = vm.runInContext('communicatorUrlFor()', s);
-  assert.strictEqual(r.success, false);
-});
-
-test('compte en anglais : lang=en dans le Communicator, démo EN si elle existe', () => {
-  const s = charger({ DEMO_ORG_ID: 'greendemo', DEMO_ORG_ID_EN: 'greendemo_en' }, {}, 'en');
-  const r = vm.runInContext('communicatorUrlFor()', s);
-  assert.match(r.url, /orgId=greendemo_en&embed=1&lang=en$/);
-  const fr = charger({ DEMO_ORG_ID: 'greendemo', DEMO_ORG_ID_EN: 'greendemo_en' }, {}, 'fr');
-  assert.match(vm.runInContext('communicatorUrlFor()', fr).url, /orgId=greendemo&embed=1$/);
-});
-
-test('compte en anglais sans démo EN : démo FR, Communicator en anglais', () => {
-  const s = charger({ DEMO_ORG_ID: 'greendemo' }, {}, 'en');
-  assert.match(vm.runInContext('communicatorUrlFor()', s).url, /orgId=greendemo&embed=1&lang=en$/);
-});
-
 test('erreurs en anglais pour un compte anglais', () => {
-  const s = charger({}, { orgId: 'mon-espace' }, 'en');
+  const s = charger({ orgId: 'mon-espace' }, 'en');
   s.callApi_ = () => ({ status: 401, data: {} });
   assert.match(vm.runInContext('communicatorUrlFor()', s).message, /Sign-in required/);
+});
+
+test('buildCommunicatorUrl : lang=en seulement pour l’anglais', () => {
+  const s = charger({}, 'fr');
+  assert.strictEqual(vm.runInContext("buildCommunicatorUrl('https://x/exec', 'o', 't', 'fr')", s), 'https://x/exec?orgId=o&embed=1&ticket=t');
+  assert.strictEqual(vm.runInContext("buildCommunicatorUrl('https://x/exec', 'o', 't', 'en')", s), 'https://x/exec?orgId=o&embed=1&ticket=t&lang=en');
 });

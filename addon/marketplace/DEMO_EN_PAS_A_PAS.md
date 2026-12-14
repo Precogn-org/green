@@ -11,12 +11,12 @@ session : chaque étape ci-dessous est à faire par un responsable, sur ordre.
 1. **Registre des démos** (`demo_orgs.json`, module `green`) : ajouter une variante
    `{ "langue": "en", "monnaie": "<à décider>", "orgId": "greendemo_en",
       "classeurAddon": "Green — Demo (EN)", "statut": "officielle" }`.
-   Monnaie : comptademo_en utilise USD ; à trancher pour Green (question ouverte).
-2. **Organisation** `greendemo_en` : créée sur la plateforme comme fille de `green`, langue `en`,
-   sur ordre du responsable. Données fictives uniquement.
+   Monnaie : USD (règle des démos anglaises, comme comptademo_en).
+2. **Organisation** `greendemo_en` : créée côté serveur par C01, sur ordre de V00 (go). Fille de `green`,
+   langue `en`, données fictives uniquement.
 3. **Classeur** « Green — Demo (EN) » : copie du classeur de démo, libellés en anglais.
-4. **Add-on** : poser la propriété de script `DEMO_ORG_ID_EN = greendemo_en` (Paramètres du projet).
-   Sans elle, un compte anglais voit la démo FR en Communicator anglais.
+4. **Add-on** : aucun réglage manuel. Le volet lit la variante EN dans le registre central
+   (`GET /api/demo/orgs`) ; un compte anglais reçoit `greendemo_en` dès qu'elle est officielle.
 5. **Test** : `node --test addon/tests/panneau.test.cjs` ; puis test réel d'un compte en anglais :
    volet, Communicator avec `lang=en`, démo `greendemo_en`, 0 erreur.
 6. **Preuve** : URL du Communicator en 200 avec `orgId=greendemo_en&lang=en`, capture jointe à la PR.
