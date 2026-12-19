@@ -13,6 +13,7 @@ from .model import ProfileError
 
 _MM_JJ = re.compile(r"^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$")
 DEFAUT = "01-01"
+PERIODES = (None, "calendaire", "exercice")   # « periode » du profil : défaut = aucun changement
 
 
 def valider_exercice_debut(valeur: str | None) -> str:
@@ -42,3 +43,10 @@ def libelle_exercice(exercice_debut: str | None = None, maintenant: date | None 
     debut, fin = bornes_exercice(exercice_debut, maintenant)
     dernier = date.fromordinal(fin.toordinal() - 1)   # la borne de fin est exclusive
     return f"exercice du {debut:%d/%m/%Y} au {dernier:%d/%m/%Y}"
+
+
+def valider_periode(valeur: str | None) -> str | None:
+    """Option du profil : None/« calendaire » = comportement par défaut (aucune période affichée) ; « exercice » = option."""
+    if valeur not in PERIODES:
+        raise ProfileError(f"periode invalide : {valeur!r} (attendu « exercice » ou absent)")
+    return valeur

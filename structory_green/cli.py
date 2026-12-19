@@ -44,7 +44,8 @@ def main(argv: list[str] | None = None) -> int:
     f = rep["fourchette_evite_kgco2e"]
     print(f"CO2e évité (kg/an) — bas {f['bas']:.3g} · central {f['central']:.3g} · "
           f"haut {f['haut']:.3g}")
-    print(f"Période : {rep['periode']['libelle']}")
+    if "periode" in rep:
+        print(f"Période : {rep['periode']['libelle']}")
     print(f"Rapports : {md_path} ; {json_path}")
     return 0
 

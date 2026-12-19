@@ -32,3 +32,56 @@ def test_valeurs_invalides_refusees(valeur):
 
 def test_absent_vaut_defaut():
     assert valider_exercice_debut(None) == "01-01"
+
+
+# ------------------------------------------------ option « exercice » (ticket #532)
+import copy
+from pathlib import Path
+
+import yaml
+
+from structory_green.exercice import valider_periode
+from structory_green.factors import load_factors
+from structory_green.report import build_report, to_markdown
+
+EXEMPLE = Path(__file__).resolve().parent.parent / "examples" / "org_exemple.yaml"
+
+
+def _profil():
+    with open(EXEMPLE, encoding="utf-8") as fh:
+        return yaml.safe_load(fh)
+
+
+def test_par_defaut_le_rapport_ne_change_pas():
+    factors = load_factors()
+    rep = build_report(_profil(), factors, date(2026, 12, 14))
+    assert "periode" not in rep
+    assert "Période des chiffres" not in to_markdown(rep)
+
+
+def test_option_exercice_ajoute_la_periode():
+    factors = load_factors()
+    profil = copy.deepcopy(_profil())
+    profil["periode"] = "exercice"
+    profil["exercice_debut"] = "04-01"
+    rep = build_report(profil, factors, date(2026, 12, 14))
+    assert rep["periode"] == {"exercice_debut": "04-01", "libelle": "exercice du 01/04/2026 au 31/03/2027"}
+    assert "Période des chiffres « par an » : exercice du 01/04/2026 au 31/03/2027" in to_markdown(rep)
+
+
+def test_exercice_debut_seul_sans_option_est_ignore():
+    factors = load_factors()
+    profil = copy.deepcopy(_profil())
+    profil["exercice_debut"] = "04-01"
+    assert "periode" not in build_report(profil, factors, date(2026, 12, 14))
+
+
+@pytest.mark.parametrize("valeur", ["oui", "calendaire_bis", 1])
+def test_option_periode_invalide_refusee(valeur):
+    with pytest.raises(ProfileError):
+        valider_periode(valeur)
+
+
+def test_option_calendaire_equivaut_au_defaut():
+    assert valider_periode("calendaire") == "calendaire"
+    assert valider_periode(None) is None

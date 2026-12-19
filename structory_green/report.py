@@ -6,7 +6,7 @@ from datetime import date
 from typing import Any
 
 from . import __version__
-from .exercice import libelle_exercice, valider_exercice_debut
+from .exercice import libelle_exercice, valider_exercice_debut, valider_periode
 from .factors import FactorSet
 from .model import POSTES, SCENARIOS, compute, sensitivity
 
@@ -24,8 +24,11 @@ DEFAULT_SHARE_VALUES = [0.0001, 0.001, 0.005, 0.02, 0.1, 1.0]
 
 def build_report(profile: dict[str, Any], factors: FactorSet, maintenant: date | None = None) -> dict[str, Any]:
     results = compute(profile, factors)
-    exercice = valider_exercice_debut(profile.get("exercice_debut"))
-    periode = libelle_exercice(exercice, maintenant)
+    # Option « exercice » du profil (ticket #532) : sans elle, le rapport reste strictement inchangé.
+    periode = None
+    if valider_periode(profile.get("periode")) == "exercice":
+        exercice = valider_exercice_debut(profile.get("exercice_debut"))
+        periode = {"exercice_debut": exercice, "libelle": libelle_exercice(exercice, maintenant)}
     sens_values = (profile.get("sensibilite") or {}).get("org_share", DEFAULT_SHARE_VALUES)
     sens = sensitivity(profile, factors, "saas.org_share", sens_values)
 
@@ -37,13 +40,12 @@ def build_report(profile: dict[str, Any], factors: FactorSet, maintenant: date |
             if p["kind"] == "HYPOTHESE":
                 hypotheses.setdefault(name, {})[scen] = p["value"]
 
-    return {
+    rapport = {
         "outil": "structory-green",
         "version_outil": __version__,
         "version_facteurs": factors.version,
         "organisation": profile.get("organisation", "(sans nom)"),
         "unite": "kgCO2e/an",
-        "periode": {"exercice_debut": exercice, "libelle": periode},
         "fourchette_evite_kgco2e": {s: results[s]["evite_kgco2e"]["total"] for s in SCENARIOS},
         "resultats": results,
         "sensibilite_org_share": sens,
@@ -58,6 +60,9 @@ def build_report(profile: dict[str, Any], factors: FactorSet, maintenant: date |
         "facteurs_a_sourcer": factors.a_sourcer(),
         "notes_profil": profile.get("notes", []),
     }
+    if periode is not None:
+        rapport["periode"] = periode
+    return rapport
 
 
 def _fmt(x: float) -> str:
@@ -81,8 +86,9 @@ def to_markdown(rep: dict[str, Any]) -> str:
     L.append("")
     L.append("## Résultat")
     L.append("")
-    L.append(f"Période des chiffres « par an » : {rep['periode']['libelle']} (réglage exercice_debut ; année civile par défaut).")
-    L.append("")
+    if "periode" in rep:   # option « exercice » seulement (sinon le rapport n'a pas changé)
+        L.append(f"Période des chiffres « par an » : {rep['periode']['libelle']} (option « exercice »).")
+        L.append("")
     L.append("| CO2e évité par an | bas | central | haut |")
     L.append("|---|---:|---:|---:|")
     L.append(f"| kg CO2e / an | {_fmt(f['bas'])} | **{_fmt(f['central'])}** | {_fmt(f['haut'])} |")
