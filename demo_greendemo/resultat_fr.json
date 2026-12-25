@@ -1,0 +1,20 @@
+{
+  "langue": "fr",
+  "organisation": "Association Exemple (fictive, démo Green)",
+  "titre": "CO2e évité par an",
+  "unite": "kg CO2e par an",
+  "fourchette": {
+    "bas": 0.0551,
+    "central": 0.489,
+    "haut": 2.79
+  },
+  "libelles": {
+    "bas": "bas",
+    "central": "central",
+    "haut": "haut"
+  },
+  "nature": "Modélisé à partir d'hypothèses et de facteurs publics ; ordre de grandeur, non vérifié par un tiers.",
+  "version_outil": "0.1.0",
+  "version_facteurs": "2026.10.0",
+  "avertissement": "Données fictives de démonstration."
+}
