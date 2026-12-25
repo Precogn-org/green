@@ -1,0 +1,77 @@
+# Facteurs de l'empreinte de l'activité (module « empreinte de l'activité », n° 479).
+# Source unique : Base Carbone® de l'ADEME, version V23.6 (données ouvertes, data.ademe.fr ; licence ouverte 2.0).
+# Chaque entrée : identifiant ADEME (`id`), nom, valeur dans l'unité d'origine, unité, incertitude indiquée (%),
+# année de la ligne, statut ADEME. Les montants sont en euros : `kg_par_euro` = valeur / 1000 si l'unité est par k€.
+# Règle : un poste sans facteur n'est PAS deviné ; il est listé comme « non compté ».
+# Incertitude : appliquée symétriquement pour les bornes basse et haute (hypothèse de travail, sans source).
+version: "BC-V23.6"
+accessed: "2026-12-25"
+licence: "Licence Ouverte 2.0 (Etalab), ADEME Base Carbone"
+
+monetaire:
+  locaux:
+    id: "43540"
+    nom: "Services immobiliers - 2023"
+    valeur: 21
+    unite: "kgCO2e/k€ HT"
+    kg_par_euro: 0.021
+    incertitude_pct: 80
+    annee: 2023
+    statut: "Valide générique"
+    proxy: "Loyer : catégorie « services immobiliers » (proxy, pas un facteur de loyer)"
+  fournitures:
+    id: "43365"
+    nom: "Autres produits manufacturés - 2023"
+    valeur: 231
+    unite: "kgCO2e/k€ HT"
+    kg_par_euro: 0.231
+    incertitude_pct: 80
+    annee: 2023
+    statut: "Valide générique"
+    proxy: "Fournitures : catégorie générique récente (proxy). Référence plus spécifique, plus ancienne : « Petites fournitures » id 20556, 0,367 kg/€, 2018."
+  evenements:
+    id: "43555"
+    nom: "Services sportifs, récréatifs et de loisirs - 2023"
+    valeur: 191
+    unite: "kgCO2e/k€ HT"
+    kg_par_euro: 0.191
+    incertitude_pct: 80
+    annee: 2023
+    statut: "Valide générique"
+    proxy: "Événements : rapprochement avec les services de loisirs (proxy)"
+  assurance:
+    id: "43475"
+    nom: "Assurance, réassurance, retraites (hors sécurité sociale) - 2023"
+    valeur: 77
+    unite: "kgCO2e/k€ HT"
+    kg_par_euro: 0.077
+    incertitude_pct: 80
+    annee: 2023
+    statut: "Valide générique"
+    proxy: ""
+
+physique:
+  electricite_kwh:
+    id: "43642"
+    nom: "Electricité - 2024 - mix moyen"
+    valeur: 0.0519
+    unite: "kgCO2e/kWh"
+    incertitude_pct: 10
+    annee: 2024
+    statut: "Valide générique"
+  carburant_gazole_litre:
+    id: "43013"
+    nom: "Gazole routier B7"
+    valeur: 3.1
+    unite: "kgCO2e/litre"
+    incertitude_pct: 10
+    annee: 2024
+    statut: "Valide générique"
+  voiture_km:
+    id: "43791"
+    nom: "Voiture - motorisation moyenne"
+    valeur: 0.256
+    unite: "kgCO2e/km"
+    incertitude_pct: 60
+    annee: 2026
+    statut: "Valide générique"

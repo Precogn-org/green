@@ -8,22 +8,22 @@
 #
 # Toute modification d'une valeur = nouvelle version de ce fichier (champ `version` ci-dessous).
 
-version: "2026.10.0"
-updated: "2026-10-07"
+version: "2026.12.0"
+updated: "2026-12-25"
 
 factors:
 
   # ---------------------------------------------------------------- électricité
   grid_intensity_fr:
     description: Intensité carbone de l'électricité, France, mix moyen consommation (ACV, amont inclus)
-    value: 0.0461
+    value: 0.0519
     unit: kgCO2e/kWh
     status: SOURCE
-    source: ADEME Base Empreinte — « Electricité/2025 - mix moyen/consommation » (lissage 2022-2025), cité par la documentation Nos Gestes Climat (ADEME)
-    url: https://nosgestesclimat.fr/documentation/commun/mix-électrique/empreinte-carbone
-    accessed: "2026-10-07"
-    source_version: Base Empreinte, millésime électricité 2025
-    note: Valeur relevée via la documentation publique Nos Gestes Climat ; à recouper directement dans base-empreinte.ademe.fr (accès compte).
+    source: ADEME Base Carbone V23.6 — « Electricité - 2024 - mix moyen » (identifiant 43642), mix moyen, consommation
+    url: https://data.ademe.fr/datasets/base-carboner
+    accessed: "2026-12-25"
+    source_version: Base Carbone V23.6, ligne 43642 (année 2024)
+    note: Corrigé le 2026-12-25 (était 0.0461, valeur Base Empreinte 2025 relevée via Nos Gestes Climat, non retrouvée dans Base Carbone V23.6). Aucun code Python ne lit cette clé ; les pages et le listing Marketplace qui affichent 0.0461 restent à corriger par leurs propriétaires (voir la PR).
 
   grid_intensity_eu27:
     description: Intensité carbone de la production d'électricité, Union européenne (27), cycle de vie
