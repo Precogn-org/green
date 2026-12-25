@@ -187,6 +187,15 @@ def compute_once(profile: dict[str, Any], factors: FactorSet, scenario: str,
 
     saas_total = sum(saas_res[p] for p in POSTES)
     byos_total = sum(byos_res[p] for p in POSTES)
+    # Part proportionnelle au volume (branche 479) : on retire le calcul (fixe : part de l'infrastructure
+    # SaaS allumée en permanence, et heures de calcul BYOS déclarées) et sa fabrication. Les autres postes
+    # sont linéaires en volume : à volume nul, le total proportionnel est nul.
+    fab_calcul_saas = s_vcpu_years * ef_vcpu
+    fab_calcul_byos = b_vcpu_years * ef_vcpu
+    prop = {p: saas_res[p] - byos_res[p] for p in POSTES if p != "compute"}
+    prop["fabrication"] = ((saas_res["fabrication"] - fab_calcul_saas)
+                           - (byos_res["fabrication"] - fab_calcul_byos))
+    prop_total = sum(prop.values())
     return {
         "scenario": scenario,
         "bounds": dict(bounds or {}),
@@ -198,6 +207,9 @@ def compute_once(profile: dict[str, Any], factors: FactorSet, scenario: str,
         "byos_kgco2e": {**byos_res, "total": byos_total},
         "evite_kgco2e": {**{p: saas_res[p] - byos_res[p] for p in POSTES},
                          "total": saas_total - byos_total},
+        "evite_proportionnel_kgco2e": {**prop, "total": prop_total},
+        "fixe_kgco2e": {"calcul": (saas_res["compute"] - byos_res["compute"])
+                        + (fab_calcul_saas - fab_calcul_byos)},
         "parametres": r.used,
     }
 
