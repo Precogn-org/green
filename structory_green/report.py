@@ -105,7 +105,7 @@ def to_markdown(rep: dict[str, Any]) -> str:
     L.append("")
     L.append("## Détail par poste (kg CO2e / an, scénario central)")
     L.append("")
-    L.append("| Poste | SaaS | BYOS (marginal) | Évité |")
+    L.append("| Poste | SaaS | Own Storage (marginal) | Évité |")
     L.append("|---|---:|---:|---:|")
     c = res["central"]
     for p in POSTES:
@@ -117,15 +117,15 @@ def to_markdown(rep: dict[str, Any]) -> str:
     v = c["volumes_gb"]
     L.append(f"Volumes (central) : journal {_fmt(v['journal_annuel'])} Go/an, "
              f"{_fmt(v['journal_total'])} Go au total ; stockage physique SaaS "
-             f"{_fmt(v['saas_physique'])} Go ; stockage marginal BYOS {_fmt(v['byos_physique_marginal'])} Go. "
+             f"{_fmt(v['saas_physique'])} Go ; stockage marginal Own Storage {_fmt(v['byos_physique_marginal'])} Go. "
              "Les pièces jointes déjà présentes dans le stockage de l'organisation ne sont pas "
-             "imputées au BYOS (METHODOLOGIE.md §3.1).")
+             "imputées à l'Own Storage (METHODOLOGIE.md §3.1).")
     L.append("")
     L.append("## Analyse de sensibilité : part des serveurs SaaS attribuée à l'organisation")
     L.append("")
     L.append("Scénario central, seul `saas.org_share` varie.")
     L.append("")
-    L.append("| org_share | SaaS (kg/an) | BYOS (kg/an) | Évité (kg/an) |")
+    L.append("| org_share | SaaS (kg/an) | Own Storage (kg/an) | Évité (kg/an) |")
     L.append("|---:|---:|---:|---:|")
     for row in rep["sensibilite_org_share"]:
         L.append(f"| {row['valeur']:g} | {_fmt(row['saas_kgco2e'])} | {_fmt(row['byos_kgco2e'])} | "
