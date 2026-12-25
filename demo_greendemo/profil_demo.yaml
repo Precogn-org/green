@@ -1,0 +1,79 @@
+organisation: Association Exemple (fictive, démo Green)
+unite_fonctionnelle:
+  entries_per_month: 23
+  bytes_per_entry: 120
+  history_years: 0.5
+  attachments_gb: 0
+  attachments_new_gb_per_year: 0
+saas:
+  grid: grid_intensity_ie
+  pue:
+    bas: pue_aws
+    central: pue_aws
+    haut: pue_industry_avg
+  media: ssd
+  derived_overhead:
+    bas: 0.5
+    central: 1.0
+    haut: 2.0
+  replication_db:
+    bas: replication_aws_rds_multi_az
+    central: replication_aws_rds_multi_az
+    haut: replication_aws_rds_aurora
+  replication_backup: replication_aws_rds_backup
+  replication_objects: replication_aws_s3
+  backup_copies:
+    bas: 1
+    central: 2
+    haut: 7
+  non_prod_env_copies:
+    bas: 0
+    central: 1
+    haut: 2
+  org_share:
+    bas: 0.001
+    central: 0.005
+    haut: 0.02
+  storage_lifetime_years:
+    bas: 6
+    central: 5
+    haut: 4
+  environments:
+  - name: production
+    vcpu: 8
+    memory_gb: 32
+    utilization: 0.2
+  - name: preproduction
+    vcpu: 4
+    memory_gb: 16
+    utilization: 0.05
+byos:
+  preexisting_storage: true
+  grid: grid_intensity_eu27
+  pue: pue_google
+  media: ssd
+  replication:
+    bas: replication_aws_s3
+    central: replication_gcp_cloud_storage
+    haut: replication_gcp_cloud_storage
+  storage_lifetime_years:
+    bas: 4
+    central: 5
+    haut: 6
+  vcpu_hours_per_year:
+    bas: 50
+    central: 10
+    haut: 2
+  memory_gb_per_vcpu: 2
+  utilization: 0.5
+sensibilite:
+  org_share:
+  - 0.0001
+  - 0.001
+  - 0.005
+  - 0.02
+  - 0.1
+  - 1.0
+notes:
+- 'Démo fictive : valeurs mesurées sur journal_fr.ledger (6 mois), reste du profil
+  = profil d''exemple du module.'

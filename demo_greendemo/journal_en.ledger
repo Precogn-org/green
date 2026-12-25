@@ -1,0 +1,552 @@
+; Green demo journal — Example Association — 100% fictitious data (July to December 2026)
+2026/07/01 * Monthly rent
+    Expenses:Rent  453.60 USD
+    Assets:Bank:ExampleBank:current  -453.60 USD
+
+2026/07/05 * Premises insurance
+    Expenses:Insurance  41.04 USD
+    Assets:Bank:ExampleBank:current  -41.04 USD
+
+2026/07/17 * Member subscription 01
+    Assets:Bank:ExampleBank:current  54.00 USD
+    Income:Membership  -54.00 USD
+
+2026/07/03 * Member subscription 02
+    Assets:Bank:ExampleBank:current  43.20 USD
+    Income:Membership  -43.20 USD
+
+2026/07/24 * Member subscription 03
+    Assets:Bank:ExampleBank:current  21.60 USD
+    Income:Membership  -21.60 USD
+
+2026/07/04 * Member subscription 04
+    Assets:Bank:ExampleBank:current  21.60 USD
+    Income:Membership  -21.60 USD
+
+2026/07/06 * Member subscription 05
+    Assets:Bank:ExampleBank:current  43.20 USD
+    Income:Membership  -43.20 USD
+
+2026/07/21 * Member subscription 06
+    Assets:Bank:ExampleBank:current  32.40 USD
+    Income:Membership  -32.40 USD
+
+2026/07/17 * Member subscription 07
+    Assets:Bank:ExampleBank:current  21.60 USD
+    Income:Membership  -21.60 USD
+
+2026/07/23 * Member subscription 08
+    Assets:Bank:ExampleBank:current  32.40 USD
+    Income:Membership  -32.40 USD
+
+2026/07/02 * Member subscription 09
+    Assets:Bank:ExampleBank:current  54.00 USD
+    Income:Membership  -54.00 USD
+
+2026/07/10 * Member subscription 10
+    Assets:Bank:ExampleBank:current  43.20 USD
+    Income:Membership  -43.20 USD
+
+2026/07/02 * Member subscription 11
+    Assets:Bank:ExampleBank:current  21.60 USD
+    Income:Membership  -21.60 USD
+
+2026/07/28 * Member subscription 12
+    Assets:Bank:ExampleBank:current  37.80 USD
+    Income:Membership  -37.80 USD
+
+2026/07/31 * Member subscription 13
+    Assets:Bank:ExampleBank:current  43.20 USD
+    Income:Membership  -43.20 USD
+
+2026/07/28 * Member subscription 14
+    Assets:Bank:ExampleBank:current  43.20 USD
+    Income:Membership  -43.20 USD
+
+2026/07/02 * Donation received 01
+    Assets:Bank:ExampleBank:current  129.60 USD
+    Income:Donations  -129.60 USD
+
+2026/07/11 * Donation received 02
+    Assets:Bank:ExampleBank:current  54.00 USD
+    Income:Donations  -54.00 USD
+
+2026/07/23 * Donation received 03
+    Assets:Bank:ExampleBank:current  86.40 USD
+    Income:Donations  -86.40 USD
+
+2026/07/09 * Donation received 04
+    Assets:Bank:ExampleBank:current  216.00 USD
+    Income:Donations  -216.00 USD
+
+2026/07/31 * Postage
+    Expenses:Supplies  10.69 USD
+    Assets:Bank:ExampleBank:current  -10.69 USD
+
+2026/07/04 * Postage
+    Expenses:Supplies  37.80 USD
+    Assets:Bank:ExampleBank:current  -37.80 USD
+
+2026/07/03 * Postage
+    Expenses:Supplies  37.80 USD
+    Assets:Bank:ExampleBank:current  -37.80 USD
+
+2026/07/01 * Office supplies
+    Expenses:Supplies  37.80 USD
+    Assets:Bank:ExampleBank:current  -37.80 USD
+
+2026/07/07 * Postage
+    Expenses:Supplies  23.76 USD
+    Assets:Bank:ExampleBank:current  -23.76 USD
+
+2026/07/21 * Paper and printing
+    Expenses:Supplies  23.76 USD
+    Assets:Bank:ExampleBank:current  -23.76 USD
+
+2026/08/01 * Monthly rent
+    Expenses:Rent  453.60 USD
+    Assets:Bank:ExampleBank:current  -453.60 USD
+
+2026/08/05 * Premises insurance
+    Expenses:Insurance  41.04 USD
+    Assets:Bank:ExampleBank:current  -41.04 USD
+
+2026/08/04 * Member subscription 01
+    Assets:Bank:ExampleBank:current  54.00 USD
+    Income:Membership  -54.00 USD
+
+2026/08/02 * Member subscription 02
+    Assets:Bank:ExampleBank:current  21.60 USD
+    Income:Membership  -21.60 USD
+
+2026/08/29 * Member subscription 03
+    Assets:Bank:ExampleBank:current  43.20 USD
+    Income:Membership  -43.20 USD
+
+2026/08/31 * Member subscription 04
+    Assets:Bank:ExampleBank:current  54.00 USD
+    Income:Membership  -54.00 USD
+
+2026/08/10 * Member subscription 05
+    Assets:Bank:ExampleBank:current  21.60 USD
+    Income:Membership  -21.60 USD
+
+2026/08/28 * Member subscription 06
+    Assets:Bank:ExampleBank:current  43.20 USD
+    Income:Membership  -43.20 USD
+
+2026/08/25 * Member subscription 07
+    Assets:Bank:ExampleBank:current  43.20 USD
+    Income:Membership  -43.20 USD
+
+2026/08/04 * Member subscription 08
+    Assets:Bank:ExampleBank:current  43.20 USD
+    Income:Membership  -43.20 USD
+
+2026/08/20 * Member subscription 09
+    Assets:Bank:ExampleBank:current  27.00 USD
+    Income:Membership  -27.00 USD
+
+2026/08/22 * Member subscription 10
+    Assets:Bank:ExampleBank:current  37.80 USD
+    Income:Membership  -37.80 USD
+
+2026/08/13 * Member subscription 11
+    Assets:Bank:ExampleBank:current  37.80 USD
+    Income:Membership  -37.80 USD
+
+2026/08/26 * Member subscription 12
+    Assets:Bank:ExampleBank:current  43.20 USD
+    Income:Membership  -43.20 USD
+
+2026/08/13 * Donation received 01
+    Assets:Bank:ExampleBank:current  216.00 USD
+    Income:Donations  -216.00 USD
+
+2026/08/13 * Donation received 02
+    Assets:Bank:ExampleBank:current  86.40 USD
+    Income:Donations  -86.40 USD
+
+2026/08/09 * Postage
+    Expenses:Supplies  37.80 USD
+    Assets:Bank:ExampleBank:current  -37.80 USD
+
+2026/08/21 * Office supplies
+    Expenses:Supplies  37.80 USD
+    Assets:Bank:ExampleBank:current  -37.80 USD
+
+2026/08/11 * Postage
+    Expenses:Supplies  10.69 USD
+    Assets:Bank:ExampleBank:current  -10.69 USD
+
+2026/08/22 * Paper and printing
+    Expenses:Supplies  37.80 USD
+    Assets:Bank:ExampleBank:current  -37.80 USD
+
+2026/08/28 * Office supplies
+    Expenses:Supplies  10.69 USD
+    Assets:Bank:ExampleBank:current  -10.69 USD
+
+2026/08/15 * Office supplies
+    Expenses:Supplies  10.69 USD
+    Assets:Bank:ExampleBank:current  -10.69 USD
+
+2026/09/01 * Monthly rent
+    Expenses:Rent  453.60 USD
+    Assets:Bank:ExampleBank:current  -453.60 USD
+
+2026/09/05 * Premises insurance
+    Expenses:Insurance  41.04 USD
+    Assets:Bank:ExampleBank:current  -41.04 USD
+
+2026/09/24 * Member subscription 01
+    Assets:Bank:ExampleBank:current  43.20 USD
+    Income:Membership  -43.20 USD
+
+2026/09/05 * Member subscription 02
+    Assets:Bank:ExampleBank:current  37.80 USD
+    Income:Membership  -37.80 USD
+
+2026/09/06 * Member subscription 03
+    Assets:Bank:ExampleBank:current  27.00 USD
+    Income:Membership  -27.00 USD
+
+2026/09/06 * Member subscription 04
+    Assets:Bank:ExampleBank:current  43.20 USD
+    Income:Membership  -43.20 USD
+
+2026/09/22 * Member subscription 05
+    Assets:Bank:ExampleBank:current  54.00 USD
+    Income:Membership  -54.00 USD
+
+2026/09/28 * Member subscription 06
+    Assets:Bank:ExampleBank:current  32.40 USD
+    Income:Membership  -32.40 USD
+
+2026/09/11 * Member subscription 07
+    Assets:Bank:ExampleBank:current  37.80 USD
+    Income:Membership  -37.80 USD
+
+2026/09/01 * Member subscription 08
+    Assets:Bank:ExampleBank:current  37.80 USD
+    Income:Membership  -37.80 USD
+
+2026/09/17 * Member subscription 09
+    Assets:Bank:ExampleBank:current  37.80 USD
+    Income:Membership  -37.80 USD
+
+2026/09/16 * Member subscription 10
+    Assets:Bank:ExampleBank:current  43.20 USD
+    Income:Membership  -43.20 USD
+
+2026/09/03 * Donation received 01
+    Assets:Bank:ExampleBank:current  216.00 USD
+    Income:Donations  -216.00 USD
+
+2026/09/22 * Donation received 02
+    Assets:Bank:ExampleBank:current  86.40 USD
+    Income:Donations  -86.40 USD
+
+2026/09/29 * Postage
+    Expenses:Supplies  15.66 USD
+    Assets:Bank:ExampleBank:current  -15.66 USD
+
+2026/09/17 * Office supplies
+    Expenses:Supplies  10.69 USD
+    Assets:Bank:ExampleBank:current  -10.69 USD
+
+2026/09/18 * Postage
+    Expenses:Supplies  37.80 USD
+    Assets:Bank:ExampleBank:current  -37.80 USD
+
+2026/09/24 * Postage
+    Expenses:Supplies  10.69 USD
+    Assets:Bank:ExampleBank:current  -10.69 USD
+
+2026/09/20 * Postage
+    Expenses:Supplies  23.76 USD
+    Assets:Bank:ExampleBank:current  -23.76 USD
+
+2026/09/23 * Paper and printing
+    Expenses:Supplies  15.66 USD
+    Assets:Bank:ExampleBank:current  -15.66 USD
+
+2026/09/18 * Office supplies
+    Expenses:Supplies  10.69 USD
+    Assets:Bank:ExampleBank:current  -10.69 USD
+
+2026/09/02 * Back-to-school event
+    Expenses:Events  172.80 USD
+    Assets:Bank:ExampleBank:current  -172.80 USD
+
+2026/10/01 * Monthly rent
+    Expenses:Rent  453.60 USD
+    Assets:Bank:ExampleBank:current  -453.60 USD
+
+2026/10/05 * Premises insurance
+    Expenses:Insurance  41.04 USD
+    Assets:Bank:ExampleBank:current  -41.04 USD
+
+2026/10/30 * Member subscription 01
+    Assets:Bank:ExampleBank:current  37.80 USD
+    Income:Membership  -37.80 USD
+
+2026/10/28 * Member subscription 02
+    Assets:Bank:ExampleBank:current  32.40 USD
+    Income:Membership  -32.40 USD
+
+2026/10/03 * Member subscription 03
+    Assets:Bank:ExampleBank:current  54.00 USD
+    Income:Membership  -54.00 USD
+
+2026/10/05 * Member subscription 04
+    Assets:Bank:ExampleBank:current  54.00 USD
+    Income:Membership  -54.00 USD
+
+2026/10/28 * Member subscription 05
+    Assets:Bank:ExampleBank:current  32.40 USD
+    Income:Membership  -32.40 USD
+
+2026/10/25 * Member subscription 06
+    Assets:Bank:ExampleBank:current  21.60 USD
+    Income:Membership  -21.60 USD
+
+2026/10/30 * Member subscription 07
+    Assets:Bank:ExampleBank:current  32.40 USD
+    Income:Membership  -32.40 USD
+
+2026/10/01 * Member subscription 08
+    Assets:Bank:ExampleBank:current  32.40 USD
+    Income:Membership  -32.40 USD
+
+2026/10/01 * Member subscription 09
+    Assets:Bank:ExampleBank:current  54.00 USD
+    Income:Membership  -54.00 USD
+
+2026/10/08 * Member subscription 10
+    Assets:Bank:ExampleBank:current  32.40 USD
+    Income:Membership  -32.40 USD
+
+2026/10/27 * Donation received 01
+    Assets:Bank:ExampleBank:current  54.00 USD
+    Income:Donations  -54.00 USD
+
+2026/10/25 * Donation received 02
+    Assets:Bank:ExampleBank:current  216.00 USD
+    Income:Donations  -216.00 USD
+
+2026/10/12 * Office supplies
+    Expenses:Supplies  37.80 USD
+    Assets:Bank:ExampleBank:current  -37.80 USD
+
+2026/10/22 * Postage
+    Expenses:Supplies  10.69 USD
+    Assets:Bank:ExampleBank:current  -10.69 USD
+
+2026/10/12 * Paper and printing
+    Expenses:Supplies  10.69 USD
+    Assets:Bank:ExampleBank:current  -10.69 USD
+
+2026/10/20 * Paper and printing
+    Expenses:Supplies  15.66 USD
+    Assets:Bank:ExampleBank:current  -15.66 USD
+
+2026/10/08 * Postage
+    Expenses:Supplies  15.66 USD
+    Assets:Bank:ExampleBank:current  -15.66 USD
+
+2026/10/06 * Office supplies
+    Expenses:Supplies  15.66 USD
+    Assets:Bank:ExampleBank:current  -15.66 USD
+
+2026/10/11 * Postage
+    Expenses:Supplies  23.76 USD
+    Assets:Bank:ExampleBank:current  -23.76 USD
+
+2026/11/01 * Monthly rent
+    Expenses:Rent  453.60 USD
+    Assets:Bank:ExampleBank:current  -453.60 USD
+
+2026/11/05 * Premises insurance
+    Expenses:Insurance  41.04 USD
+    Assets:Bank:ExampleBank:current  -41.04 USD
+
+2026/11/25 * Member subscription 01
+    Assets:Bank:ExampleBank:current  37.80 USD
+    Income:Membership  -37.80 USD
+
+2026/11/05 * Member subscription 02
+    Assets:Bank:ExampleBank:current  54.00 USD
+    Income:Membership  -54.00 USD
+
+2026/11/06 * Member subscription 03
+    Assets:Bank:ExampleBank:current  32.40 USD
+    Income:Membership  -32.40 USD
+
+2026/11/18 * Member subscription 04
+    Assets:Bank:ExampleBank:current  27.00 USD
+    Income:Membership  -27.00 USD
+
+2026/11/09 * Member subscription 05
+    Assets:Bank:ExampleBank:current  54.00 USD
+    Income:Membership  -54.00 USD
+
+2026/11/05 * Member subscription 06
+    Assets:Bank:ExampleBank:current  54.00 USD
+    Income:Membership  -54.00 USD
+
+2026/11/04 * Member subscription 07
+    Assets:Bank:ExampleBank:current  32.40 USD
+    Income:Membership  -32.40 USD
+
+2026/11/14 * Member subscription 08
+    Assets:Bank:ExampleBank:current  37.80 USD
+    Income:Membership  -37.80 USD
+
+2026/11/05 * Member subscription 09
+    Assets:Bank:ExampleBank:current  37.80 USD
+    Income:Membership  -37.80 USD
+
+2026/11/07 * Member subscription 10
+    Assets:Bank:ExampleBank:current  21.60 USD
+    Income:Membership  -21.60 USD
+
+2026/11/10 * Member subscription 11
+    Assets:Bank:ExampleBank:current  27.00 USD
+    Income:Membership  -27.00 USD
+
+2026/11/03 * Member subscription 12
+    Assets:Bank:ExampleBank:current  21.60 USD
+    Income:Membership  -21.60 USD
+
+2026/11/18 * Member subscription 13
+    Assets:Bank:ExampleBank:current  32.40 USD
+    Income:Membership  -32.40 USD
+
+2026/11/08 * Donation received 01
+    Assets:Bank:ExampleBank:current  216.00 USD
+    Income:Donations  -216.00 USD
+
+2026/11/10 * Donation received 02
+    Assets:Bank:ExampleBank:current  86.40 USD
+    Income:Donations  -86.40 USD
+
+2026/11/08 * Paper and printing
+    Expenses:Supplies  15.66 USD
+    Assets:Bank:ExampleBank:current  -15.66 USD
+
+2026/11/09 * Paper and printing
+    Expenses:Supplies  10.69 USD
+    Assets:Bank:ExampleBank:current  -10.69 USD
+
+2026/11/03 * Postage
+    Expenses:Supplies  37.80 USD
+    Assets:Bank:ExampleBank:current  -37.80 USD
+
+2026/11/26 * Office supplies
+    Expenses:Supplies  10.69 USD
+    Assets:Bank:ExampleBank:current  -10.69 USD
+
+2026/12/01 * Monthly rent
+    Expenses:Rent  453.60 USD
+    Assets:Bank:ExampleBank:current  -453.60 USD
+
+2026/12/05 * Premises insurance
+    Expenses:Insurance  41.04 USD
+    Assets:Bank:ExampleBank:current  -41.04 USD
+
+2026/12/11 * Member subscription 01
+    Assets:Bank:ExampleBank:current  32.40 USD
+    Income:Membership  -32.40 USD
+
+2026/12/25 * Member subscription 02
+    Assets:Bank:ExampleBank:current  21.60 USD
+    Income:Membership  -21.60 USD
+
+2026/12/14 * Member subscription 03
+    Assets:Bank:ExampleBank:current  27.00 USD
+    Income:Membership  -27.00 USD
+
+2026/12/15 * Member subscription 04
+    Assets:Bank:ExampleBank:current  54.00 USD
+    Income:Membership  -54.00 USD
+
+2026/12/27 * Member subscription 05
+    Assets:Bank:ExampleBank:current  21.60 USD
+    Income:Membership  -21.60 USD
+
+2026/12/25 * Member subscription 06
+    Assets:Bank:ExampleBank:current  27.00 USD
+    Income:Membership  -27.00 USD
+
+2026/12/14 * Member subscription 07
+    Assets:Bank:ExampleBank:current  21.60 USD
+    Income:Membership  -21.60 USD
+
+2026/12/11 * Member subscription 08
+    Assets:Bank:ExampleBank:current  32.40 USD
+    Income:Membership  -32.40 USD
+
+2026/12/11 * Member subscription 09
+    Assets:Bank:ExampleBank:current  54.00 USD
+    Income:Membership  -54.00 USD
+
+2026/12/04 * Member subscription 10
+    Assets:Bank:ExampleBank:current  43.20 USD
+    Income:Membership  -43.20 USD
+
+2026/12/26 * Member subscription 11
+    Assets:Bank:ExampleBank:current  21.60 USD
+    Income:Membership  -21.60 USD
+
+2026/12/20 * Member subscription 12
+    Assets:Bank:ExampleBank:current  27.00 USD
+    Income:Membership  -27.00 USD
+
+2026/12/25 * Member subscription 13
+    Assets:Bank:ExampleBank:current  32.40 USD
+    Income:Membership  -32.40 USD
+
+2026/12/22 * Member subscription 14
+    Assets:Bank:ExampleBank:current  21.60 USD
+    Income:Membership  -21.60 USD
+
+2026/12/30 * Donation received 01
+    Assets:Bank:ExampleBank:current  129.60 USD
+    Income:Donations  -129.60 USD
+
+2026/12/24 * Donation received 02
+    Assets:Bank:ExampleBank:current  54.00 USD
+    Income:Donations  -54.00 USD
+
+2026/12/06 * Donation received 03
+    Assets:Bank:ExampleBank:current  54.00 USD
+    Income:Donations  -54.00 USD
+
+2026/12/01 * Donation received 04
+    Assets:Bank:ExampleBank:current  129.60 USD
+    Income:Donations  -129.60 USD
+
+2026/12/06 * Paper and printing
+    Expenses:Supplies  10.69 USD
+    Assets:Bank:ExampleBank:current  -10.69 USD
+
+2026/12/03 * Paper and printing
+    Expenses:Supplies  10.69 USD
+    Assets:Bank:ExampleBank:current  -10.69 USD
+
+2026/12/18 * Postage
+    Expenses:Supplies  10.69 USD
+    Assets:Bank:ExampleBank:current  -10.69 USD
+
+2026/12/22 * Paper and printing
+    Expenses:Supplies  23.76 USD
+    Assets:Bank:ExampleBank:current  -23.76 USD
+
+2026/12/29 * Postage
+    Expenses:Supplies  37.80 USD
+    Assets:Bank:ExampleBank:current  -37.80 USD
+
+2026/12/06 * Back-to-school event
+    Expenses:Events  172.80 USD
+    Assets:Bank:ExampleBank:current  -172.80 USD

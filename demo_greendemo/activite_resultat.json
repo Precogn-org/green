@@ -1,0 +1,40 @@
+{
+  "journal": "fictif, six mois annualisés (× 2)",
+  "version_facteurs": "BC-V23.6",
+  "totaux_kgco2e": {
+    "bas_kgco2e": 116.0,
+    "central_kgco2e": 579.9,
+    "haut_kgco2e": 1043.9
+  },
+  "postes": [
+    {
+      "poste": "locaux",
+      "central_kgco2e": 105.8,
+      "identifiant_base_carbone": "43540",
+      "annee": 2023,
+      "proxy": true
+    },
+    {
+      "poste": "fournitures",
+      "central_kgco2e": 316.7,
+      "identifiant_base_carbone": "43365",
+      "annee": 2023,
+      "proxy": true
+    },
+    {
+      "poste": "evenements",
+      "central_kgco2e": 122.2,
+      "identifiant_base_carbone": "43555",
+      "annee": 2023,
+      "proxy": true
+    },
+    {
+      "poste": "assurance",
+      "central_kgco2e": 35.1,
+      "identifiant_base_carbone": "43475",
+      "annee": 2023,
+      "proxy": false
+    }
+  ],
+  "non_comptes": []
+}

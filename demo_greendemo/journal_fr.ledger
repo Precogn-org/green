@@ -1,0 +1,552 @@
+; Journal de démonstration Green — Association Exemple — données 100 % fictives (juillet à décembre 2026)
+2026/07/01 * Loyer du mois
+    Charges:Loyer  420.00 EUR
+    Actif:Banque:BanqueExemple:compte  -420.00 EUR
+
+2026/07/05 * Assurance locaux
+    Charges:Assurance  38.00 EUR
+    Actif:Banque:BanqueExemple:compte  -38.00 EUR
+
+2026/07/17 * Cotisation adhérent 01
+    Actif:Banque:BanqueExemple:compte  50.00 EUR
+    Produits:Cotisations  -50.00 EUR
+
+2026/07/03 * Cotisation adhérent 02
+    Actif:Banque:BanqueExemple:compte  40.00 EUR
+    Produits:Cotisations  -40.00 EUR
+
+2026/07/24 * Cotisation adhérent 03
+    Actif:Banque:BanqueExemple:compte  20.00 EUR
+    Produits:Cotisations  -20.00 EUR
+
+2026/07/04 * Cotisation adhérent 04
+    Actif:Banque:BanqueExemple:compte  20.00 EUR
+    Produits:Cotisations  -20.00 EUR
+
+2026/07/06 * Cotisation adhérent 05
+    Actif:Banque:BanqueExemple:compte  40.00 EUR
+    Produits:Cotisations  -40.00 EUR
+
+2026/07/21 * Cotisation adhérent 06
+    Actif:Banque:BanqueExemple:compte  30.00 EUR
+    Produits:Cotisations  -30.00 EUR
+
+2026/07/17 * Cotisation adhérent 07
+    Actif:Banque:BanqueExemple:compte  20.00 EUR
+    Produits:Cotisations  -20.00 EUR
+
+2026/07/23 * Cotisation adhérent 08
+    Actif:Banque:BanqueExemple:compte  30.00 EUR
+    Produits:Cotisations  -30.00 EUR
+
+2026/07/02 * Cotisation adhérent 09
+    Actif:Banque:BanqueExemple:compte  50.00 EUR
+    Produits:Cotisations  -50.00 EUR
+
+2026/07/10 * Cotisation adhérent 10
+    Actif:Banque:BanqueExemple:compte  40.00 EUR
+    Produits:Cotisations  -40.00 EUR
+
+2026/07/02 * Cotisation adhérent 11
+    Actif:Banque:BanqueExemple:compte  20.00 EUR
+    Produits:Cotisations  -20.00 EUR
+
+2026/07/28 * Cotisation adhérent 12
+    Actif:Banque:BanqueExemple:compte  35.00 EUR
+    Produits:Cotisations  -35.00 EUR
+
+2026/07/31 * Cotisation adhérent 13
+    Actif:Banque:BanqueExemple:compte  40.00 EUR
+    Produits:Cotisations  -40.00 EUR
+
+2026/07/28 * Cotisation adhérent 14
+    Actif:Banque:BanqueExemple:compte  40.00 EUR
+    Produits:Cotisations  -40.00 EUR
+
+2026/07/02 * Don reçu 01
+    Actif:Banque:BanqueExemple:compte  120.00 EUR
+    Produits:Dons  -120.00 EUR
+
+2026/07/11 * Don reçu 02
+    Actif:Banque:BanqueExemple:compte  50.00 EUR
+    Produits:Dons  -50.00 EUR
+
+2026/07/23 * Don reçu 03
+    Actif:Banque:BanqueExemple:compte  80.00 EUR
+    Produits:Dons  -80.00 EUR
+
+2026/07/09 * Don reçu 04
+    Actif:Banque:BanqueExemple:compte  200.00 EUR
+    Produits:Dons  -200.00 EUR
+
+2026/07/31 * Affranchissements
+    Charges:Fournitures  9.90 EUR
+    Actif:Banque:BanqueExemple:compte  -9.90 EUR
+
+2026/07/04 * Affranchissements
+    Charges:Fournitures  35.00 EUR
+    Actif:Banque:BanqueExemple:compte  -35.00 EUR
+
+2026/07/03 * Affranchissements
+    Charges:Fournitures  35.00 EUR
+    Actif:Banque:BanqueExemple:compte  -35.00 EUR
+
+2026/07/01 * Fournitures de bureau
+    Charges:Fournitures  35.00 EUR
+    Actif:Banque:BanqueExemple:compte  -35.00 EUR
+
+2026/07/07 * Affranchissements
+    Charges:Fournitures  22.00 EUR
+    Actif:Banque:BanqueExemple:compte  -22.00 EUR
+
+2026/07/21 * Papier et impression
+    Charges:Fournitures  22.00 EUR
+    Actif:Banque:BanqueExemple:compte  -22.00 EUR
+
+2026/08/01 * Loyer du mois
+    Charges:Loyer  420.00 EUR
+    Actif:Banque:BanqueExemple:compte  -420.00 EUR
+
+2026/08/05 * Assurance locaux
+    Charges:Assurance  38.00 EUR
+    Actif:Banque:BanqueExemple:compte  -38.00 EUR
+
+2026/08/04 * Cotisation adhérent 01
+    Actif:Banque:BanqueExemple:compte  50.00 EUR
+    Produits:Cotisations  -50.00 EUR
+
+2026/08/02 * Cotisation adhérent 02
+    Actif:Banque:BanqueExemple:compte  20.00 EUR
+    Produits:Cotisations  -20.00 EUR
+
+2026/08/29 * Cotisation adhérent 03
+    Actif:Banque:BanqueExemple:compte  40.00 EUR
+    Produits:Cotisations  -40.00 EUR
+
+2026/08/31 * Cotisation adhérent 04
+    Actif:Banque:BanqueExemple:compte  50.00 EUR
+    Produits:Cotisations  -50.00 EUR
+
+2026/08/10 * Cotisation adhérent 05
+    Actif:Banque:BanqueExemple:compte  20.00 EUR
+    Produits:Cotisations  -20.00 EUR
+
+2026/08/28 * Cotisation adhérent 06
+    Actif:Banque:BanqueExemple:compte  40.00 EUR
+    Produits:Cotisations  -40.00 EUR
+
+2026/08/25 * Cotisation adhérent 07
+    Actif:Banque:BanqueExemple:compte  40.00 EUR
+    Produits:Cotisations  -40.00 EUR
+
+2026/08/04 * Cotisation adhérent 08
+    Actif:Banque:BanqueExemple:compte  40.00 EUR
+    Produits:Cotisations  -40.00 EUR
+
+2026/08/20 * Cotisation adhérent 09
+    Actif:Banque:BanqueExemple:compte  25.00 EUR
+    Produits:Cotisations  -25.00 EUR
+
+2026/08/22 * Cotisation adhérent 10
+    Actif:Banque:BanqueExemple:compte  35.00 EUR
+    Produits:Cotisations  -35.00 EUR
+
+2026/08/13 * Cotisation adhérent 11
+    Actif:Banque:BanqueExemple:compte  35.00 EUR
+    Produits:Cotisations  -35.00 EUR
+
+2026/08/26 * Cotisation adhérent 12
+    Actif:Banque:BanqueExemple:compte  40.00 EUR
+    Produits:Cotisations  -40.00 EUR
+
+2026/08/13 * Don reçu 01
+    Actif:Banque:BanqueExemple:compte  200.00 EUR
+    Produits:Dons  -200.00 EUR
+
+2026/08/13 * Don reçu 02
+    Actif:Banque:BanqueExemple:compte  80.00 EUR
+    Produits:Dons  -80.00 EUR
+
+2026/08/09 * Affranchissements
+    Charges:Fournitures  35.00 EUR
+    Actif:Banque:BanqueExemple:compte  -35.00 EUR
+
+2026/08/21 * Fournitures de bureau
+    Charges:Fournitures  35.00 EUR
+    Actif:Banque:BanqueExemple:compte  -35.00 EUR
+
+2026/08/11 * Affranchissements
+    Charges:Fournitures  9.90 EUR
+    Actif:Banque:BanqueExemple:compte  -9.90 EUR
+
+2026/08/22 * Papier et impression
+    Charges:Fournitures  35.00 EUR
+    Actif:Banque:BanqueExemple:compte  -35.00 EUR
+
+2026/08/28 * Fournitures de bureau
+    Charges:Fournitures  9.90 EUR
+    Actif:Banque:BanqueExemple:compte  -9.90 EUR
+
+2026/08/15 * Fournitures de bureau
+    Charges:Fournitures  9.90 EUR
+    Actif:Banque:BanqueExemple:compte  -9.90 EUR
+
+2026/09/01 * Loyer du mois
+    Charges:Loyer  420.00 EUR
+    Actif:Banque:BanqueExemple:compte  -420.00 EUR
+
+2026/09/05 * Assurance locaux
+    Charges:Assurance  38.00 EUR
+    Actif:Banque:BanqueExemple:compte  -38.00 EUR
+
+2026/09/24 * Cotisation adhérent 01
+    Actif:Banque:BanqueExemple:compte  40.00 EUR
+    Produits:Cotisations  -40.00 EUR
+
+2026/09/05 * Cotisation adhérent 02
+    Actif:Banque:BanqueExemple:compte  35.00 EUR
+    Produits:Cotisations  -35.00 EUR
+
+2026/09/06 * Cotisation adhérent 03
+    Actif:Banque:BanqueExemple:compte  25.00 EUR
+    Produits:Cotisations  -25.00 EUR
+
+2026/09/06 * Cotisation adhérent 04
+    Actif:Banque:BanqueExemple:compte  40.00 EUR
+    Produits:Cotisations  -40.00 EUR
+
+2026/09/22 * Cotisation adhérent 05
+    Actif:Banque:BanqueExemple:compte  50.00 EUR
+    Produits:Cotisations  -50.00 EUR
+
+2026/09/28 * Cotisation adhérent 06
+    Actif:Banque:BanqueExemple:compte  30.00 EUR
+    Produits:Cotisations  -30.00 EUR
+
+2026/09/11 * Cotisation adhérent 07
+    Actif:Banque:BanqueExemple:compte  35.00 EUR
+    Produits:Cotisations  -35.00 EUR
+
+2026/09/01 * Cotisation adhérent 08
+    Actif:Banque:BanqueExemple:compte  35.00 EUR
+    Produits:Cotisations  -35.00 EUR
+
+2026/09/17 * Cotisation adhérent 09
+    Actif:Banque:BanqueExemple:compte  35.00 EUR
+    Produits:Cotisations  -35.00 EUR
+
+2026/09/16 * Cotisation adhérent 10
+    Actif:Banque:BanqueExemple:compte  40.00 EUR
+    Produits:Cotisations  -40.00 EUR
+
+2026/09/03 * Don reçu 01
+    Actif:Banque:BanqueExemple:compte  200.00 EUR
+    Produits:Dons  -200.00 EUR
+
+2026/09/22 * Don reçu 02
+    Actif:Banque:BanqueExemple:compte  80.00 EUR
+    Produits:Dons  -80.00 EUR
+
+2026/09/29 * Affranchissements
+    Charges:Fournitures  14.50 EUR
+    Actif:Banque:BanqueExemple:compte  -14.50 EUR
+
+2026/09/17 * Fournitures de bureau
+    Charges:Fournitures  9.90 EUR
+    Actif:Banque:BanqueExemple:compte  -9.90 EUR
+
+2026/09/18 * Affranchissements
+    Charges:Fournitures  35.00 EUR
+    Actif:Banque:BanqueExemple:compte  -35.00 EUR
+
+2026/09/24 * Affranchissements
+    Charges:Fournitures  9.90 EUR
+    Actif:Banque:BanqueExemple:compte  -9.90 EUR
+
+2026/09/20 * Affranchissements
+    Charges:Fournitures  22.00 EUR
+    Actif:Banque:BanqueExemple:compte  -22.00 EUR
+
+2026/09/23 * Papier et impression
+    Charges:Fournitures  14.50 EUR
+    Actif:Banque:BanqueExemple:compte  -14.50 EUR
+
+2026/09/18 * Fournitures de bureau
+    Charges:Fournitures  9.90 EUR
+    Actif:Banque:BanqueExemple:compte  -9.90 EUR
+
+2026/09/02 * Goûter de rentrée
+    Charges:Evenements  160.00 EUR
+    Actif:Banque:BanqueExemple:compte  -160.00 EUR
+
+2026/10/01 * Loyer du mois
+    Charges:Loyer  420.00 EUR
+    Actif:Banque:BanqueExemple:compte  -420.00 EUR
+
+2026/10/05 * Assurance locaux
+    Charges:Assurance  38.00 EUR
+    Actif:Banque:BanqueExemple:compte  -38.00 EUR
+
+2026/10/30 * Cotisation adhérent 01
+    Actif:Banque:BanqueExemple:compte  35.00 EUR
+    Produits:Cotisations  -35.00 EUR
+
+2026/10/28 * Cotisation adhérent 02
+    Actif:Banque:BanqueExemple:compte  30.00 EUR
+    Produits:Cotisations  -30.00 EUR
+
+2026/10/03 * Cotisation adhérent 03
+    Actif:Banque:BanqueExemple:compte  50.00 EUR
+    Produits:Cotisations  -50.00 EUR
+
+2026/10/05 * Cotisation adhérent 04
+    Actif:Banque:BanqueExemple:compte  50.00 EUR
+    Produits:Cotisations  -50.00 EUR
+
+2026/10/28 * Cotisation adhérent 05
+    Actif:Banque:BanqueExemple:compte  30.00 EUR
+    Produits:Cotisations  -30.00 EUR
+
+2026/10/25 * Cotisation adhérent 06
+    Actif:Banque:BanqueExemple:compte  20.00 EUR
+    Produits:Cotisations  -20.00 EUR
+
+2026/10/30 * Cotisation adhérent 07
+    Actif:Banque:BanqueExemple:compte  30.00 EUR
+    Produits:Cotisations  -30.00 EUR
+
+2026/10/01 * Cotisation adhérent 08
+    Actif:Banque:BanqueExemple:compte  30.00 EUR
+    Produits:Cotisations  -30.00 EUR
+
+2026/10/01 * Cotisation adhérent 09
+    Actif:Banque:BanqueExemple:compte  50.00 EUR
+    Produits:Cotisations  -50.00 EUR
+
+2026/10/08 * Cotisation adhérent 10
+    Actif:Banque:BanqueExemple:compte  30.00 EUR
+    Produits:Cotisations  -30.00 EUR
+
+2026/10/27 * Don reçu 01
+    Actif:Banque:BanqueExemple:compte  50.00 EUR
+    Produits:Dons  -50.00 EUR
+
+2026/10/25 * Don reçu 02
+    Actif:Banque:BanqueExemple:compte  200.00 EUR
+    Produits:Dons  -200.00 EUR
+
+2026/10/12 * Fournitures de bureau
+    Charges:Fournitures  35.00 EUR
+    Actif:Banque:BanqueExemple:compte  -35.00 EUR
+
+2026/10/22 * Affranchissements
+    Charges:Fournitures  9.90 EUR
+    Actif:Banque:BanqueExemple:compte  -9.90 EUR
+
+2026/10/12 * Papier et impression
+    Charges:Fournitures  9.90 EUR
+    Actif:Banque:BanqueExemple:compte  -9.90 EUR
+
+2026/10/20 * Papier et impression
+    Charges:Fournitures  14.50 EUR
+    Actif:Banque:BanqueExemple:compte  -14.50 EUR
+
+2026/10/08 * Affranchissements
+    Charges:Fournitures  14.50 EUR
+    Actif:Banque:BanqueExemple:compte  -14.50 EUR
+
+2026/10/06 * Fournitures de bureau
+    Charges:Fournitures  14.50 EUR
+    Actif:Banque:BanqueExemple:compte  -14.50 EUR
+
+2026/10/11 * Affranchissements
+    Charges:Fournitures  22.00 EUR
+    Actif:Banque:BanqueExemple:compte  -22.00 EUR
+
+2026/11/01 * Loyer du mois
+    Charges:Loyer  420.00 EUR
+    Actif:Banque:BanqueExemple:compte  -420.00 EUR
+
+2026/11/05 * Assurance locaux
+    Charges:Assurance  38.00 EUR
+    Actif:Banque:BanqueExemple:compte  -38.00 EUR
+
+2026/11/25 * Cotisation adhérent 01
+    Actif:Banque:BanqueExemple:compte  35.00 EUR
+    Produits:Cotisations  -35.00 EUR
+
+2026/11/05 * Cotisation adhérent 02
+    Actif:Banque:BanqueExemple:compte  50.00 EUR
+    Produits:Cotisations  -50.00 EUR
+
+2026/11/06 * Cotisation adhérent 03
+    Actif:Banque:BanqueExemple:compte  30.00 EUR
+    Produits:Cotisations  -30.00 EUR
+
+2026/11/18 * Cotisation adhérent 04
+    Actif:Banque:BanqueExemple:compte  25.00 EUR
+    Produits:Cotisations  -25.00 EUR
+
+2026/11/09 * Cotisation adhérent 05
+    Actif:Banque:BanqueExemple:compte  50.00 EUR
+    Produits:Cotisations  -50.00 EUR
+
+2026/11/05 * Cotisation adhérent 06
+    Actif:Banque:BanqueExemple:compte  50.00 EUR
+    Produits:Cotisations  -50.00 EUR
+
+2026/11/04 * Cotisation adhérent 07
+    Actif:Banque:BanqueExemple:compte  30.00 EUR
+    Produits:Cotisations  -30.00 EUR
+
+2026/11/14 * Cotisation adhérent 08
+    Actif:Banque:BanqueExemple:compte  35.00 EUR
+    Produits:Cotisations  -35.00 EUR
+
+2026/11/05 * Cotisation adhérent 09
+    Actif:Banque:BanqueExemple:compte  35.00 EUR
+    Produits:Cotisations  -35.00 EUR
+
+2026/11/07 * Cotisation adhérent 10
+    Actif:Banque:BanqueExemple:compte  20.00 EUR
+    Produits:Cotisations  -20.00 EUR
+
+2026/11/10 * Cotisation adhérent 11
+    Actif:Banque:BanqueExemple:compte  25.00 EUR
+    Produits:Cotisations  -25.00 EUR
+
+2026/11/03 * Cotisation adhérent 12
+    Actif:Banque:BanqueExemple:compte  20.00 EUR
+    Produits:Cotisations  -20.00 EUR
+
+2026/11/18 * Cotisation adhérent 13
+    Actif:Banque:BanqueExemple:compte  30.00 EUR
+    Produits:Cotisations  -30.00 EUR
+
+2026/11/08 * Don reçu 01
+    Actif:Banque:BanqueExemple:compte  200.00 EUR
+    Produits:Dons  -200.00 EUR
+
+2026/11/10 * Don reçu 02
+    Actif:Banque:BanqueExemple:compte  80.00 EUR
+    Produits:Dons  -80.00 EUR
+
+2026/11/08 * Papier et impression
+    Charges:Fournitures  14.50 EUR
+    Actif:Banque:BanqueExemple:compte  -14.50 EUR
+
+2026/11/09 * Papier et impression
+    Charges:Fournitures  9.90 EUR
+    Actif:Banque:BanqueExemple:compte  -9.90 EUR
+
+2026/11/03 * Affranchissements
+    Charges:Fournitures  35.00 EUR
+    Actif:Banque:BanqueExemple:compte  -35.00 EUR
+
+2026/11/26 * Fournitures de bureau
+    Charges:Fournitures  9.90 EUR
+    Actif:Banque:BanqueExemple:compte  -9.90 EUR
+
+2026/12/01 * Loyer du mois
+    Charges:Loyer  420.00 EUR
+    Actif:Banque:BanqueExemple:compte  -420.00 EUR
+
+2026/12/05 * Assurance locaux
+    Charges:Assurance  38.00 EUR
+    Actif:Banque:BanqueExemple:compte  -38.00 EUR
+
+2026/12/11 * Cotisation adhérent 01
+    Actif:Banque:BanqueExemple:compte  30.00 EUR
+    Produits:Cotisations  -30.00 EUR
+
+2026/12/25 * Cotisation adhérent 02
+    Actif:Banque:BanqueExemple:compte  20.00 EUR
+    Produits:Cotisations  -20.00 EUR
+
+2026/12/14 * Cotisation adhérent 03
+    Actif:Banque:BanqueExemple:compte  25.00 EUR
+    Produits:Cotisations  -25.00 EUR
+
+2026/12/15 * Cotisation adhérent 04
+    Actif:Banque:BanqueExemple:compte  50.00 EUR
+    Produits:Cotisations  -50.00 EUR
+
+2026/12/27 * Cotisation adhérent 05
+    Actif:Banque:BanqueExemple:compte  20.00 EUR
+    Produits:Cotisations  -20.00 EUR
+
+2026/12/25 * Cotisation adhérent 06
+    Actif:Banque:BanqueExemple:compte  25.00 EUR
+    Produits:Cotisations  -25.00 EUR
+
+2026/12/14 * Cotisation adhérent 07
+    Actif:Banque:BanqueExemple:compte  20.00 EUR
+    Produits:Cotisations  -20.00 EUR
+
+2026/12/11 * Cotisation adhérent 08
+    Actif:Banque:BanqueExemple:compte  30.00 EUR
+    Produits:Cotisations  -30.00 EUR
+
+2026/12/11 * Cotisation adhérent 09
+    Actif:Banque:BanqueExemple:compte  50.00 EUR
+    Produits:Cotisations  -50.00 EUR
+
+2026/12/04 * Cotisation adhérent 10
+    Actif:Banque:BanqueExemple:compte  40.00 EUR
+    Produits:Cotisations  -40.00 EUR
+
+2026/12/26 * Cotisation adhérent 11
+    Actif:Banque:BanqueExemple:compte  20.00 EUR
+    Produits:Cotisations  -20.00 EUR
+
+2026/12/20 * Cotisation adhérent 12
+    Actif:Banque:BanqueExemple:compte  25.00 EUR
+    Produits:Cotisations  -25.00 EUR
+
+2026/12/25 * Cotisation adhérent 13
+    Actif:Banque:BanqueExemple:compte  30.00 EUR
+    Produits:Cotisations  -30.00 EUR
+
+2026/12/22 * Cotisation adhérent 14
+    Actif:Banque:BanqueExemple:compte  20.00 EUR
+    Produits:Cotisations  -20.00 EUR
+
+2026/12/30 * Don reçu 01
+    Actif:Banque:BanqueExemple:compte  120.00 EUR
+    Produits:Dons  -120.00 EUR
+
+2026/12/24 * Don reçu 02
+    Actif:Banque:BanqueExemple:compte  50.00 EUR
+    Produits:Dons  -50.00 EUR
+
+2026/12/06 * Don reçu 03
+    Actif:Banque:BanqueExemple:compte  50.00 EUR
+    Produits:Dons  -50.00 EUR
+
+2026/12/01 * Don reçu 04
+    Actif:Banque:BanqueExemple:compte  120.00 EUR
+    Produits:Dons  -120.00 EUR
+
+2026/12/06 * Papier et impression
+    Charges:Fournitures  9.90 EUR
+    Actif:Banque:BanqueExemple:compte  -9.90 EUR
+
+2026/12/03 * Papier et impression
+    Charges:Fournitures  9.90 EUR
+    Actif:Banque:BanqueExemple:compte  -9.90 EUR
+
+2026/12/18 * Affranchissements
+    Charges:Fournitures  9.90 EUR
+    Actif:Banque:BanqueExemple:compte  -9.90 EUR
+
+2026/12/22 * Papier et impression
+    Charges:Fournitures  22.00 EUR
+    Actif:Banque:BanqueExemple:compte  -22.00 EUR
+
+2026/12/29 * Affranchissements
+    Charges:Fournitures  35.00 EUR
+    Actif:Banque:BanqueExemple:compte  -35.00 EUR
+
+2026/12/06 * Goûter de rentrée
+    Charges:Evenements  160.00 EUR
+    Actif:Banque:BanqueExemple:compte  -160.00 EUR

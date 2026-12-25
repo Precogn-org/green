@@ -17,7 +17,7 @@ from .report import build_report, to_markdown
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
         prog="structory-green",
-        description="Estime le CO2e évité par BYOS + Structory face à un SaaS de référence.",
+        description="Estime le CO2e évité par Own Storage + Structory face à un SaaS de référence.",
     )
     ap.add_argument("profile", type=Path, help="profil d'organisation (YAML)")
     ap.add_argument("--out", type=Path, default=Path("."), help="dossier de sortie (défaut : .)")
